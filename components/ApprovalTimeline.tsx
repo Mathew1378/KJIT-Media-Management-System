@@ -46,86 +46,79 @@ export default function ApprovalTimeline({
   ];
 
   return (
-    <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-5">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-200">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#0F2C59]" />
-            Institutional Approval Workflow
+          <h3 className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-brand-600 dark:text-brand-300" />
+            Approval progress
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
             Program Coordinator, HOD, and Dean possess equal approval authority. Any one approval completes authorization.
           </p>
         </div>
-        <div className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-[11px] font-bold text-[#0F2C59] uppercase tracking-wider">
-          {status === 'PUBLISHED' ? 'APPROVED / PUBLISHED' : status.replace(/_/g, ' ')}
+        <div className="px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-400/10 border border-brand-200 dark:border-brand-800 text-xs font-medium text-brand-800 dark:text-brand-300 whitespace-nowrap">
+          {status === 'PUBLISHED' ? 'Approved / published' : status.replace(/_/g, ' ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}
         </div>
       </div>
 
-      {/* Visual Timeline Steps */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 relative">
+      <ol className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {steps.map((step) => {
-          let cardBg = 'bg-slate-50 border-slate-200 text-slate-600';
-          let badgeBg = 'bg-slate-200 text-slate-700';
-
-          if (step.approved) {
-            cardBg = 'bg-emerald-50/60 border-emerald-300 text-emerald-950';
-            badgeBg = 'bg-emerald-700 text-white';
-          } else if (status === 'REJECTED') {
-            cardBg = 'bg-red-50/60 border-red-300 text-red-950';
-            badgeBg = 'bg-red-700 text-white';
-          } else {
-            cardBg = 'bg-amber-50/50 border-amber-200 text-amber-950';
-            badgeBg = 'bg-amber-600 text-white font-bold';
-          }
+          const rejected = !step.approved && status === 'REJECTED';
+          const tone = step.approved
+            ? 'border-emerald-200 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/20'
+            : rejected
+              ? 'border-red-200 dark:border-red-800 bg-red-50/60 dark:bg-red-950/20'
+              : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40';
+          const iconTone = step.approved
+            ? 'bg-emerald-600 text-white'
+            : rejected
+              ? 'bg-red-600 text-white'
+              : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
 
           return (
-            <div
-              key={step.id}
-              className={`rounded-lg p-4 border transition-all relative flex flex-col justify-between ${cardBg}`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className={`text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${badgeBg}`}>
-                    {step.id} Stage
-                  </span>
-                  {step.approved ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  ) : status === 'REJECTED' ? (
-                    <XCircle className="w-4 h-4 text-red-500" />
-                  ) : (
-                    <Clock className="w-4 h-4 text-amber-600" />
-                  )}
-                </div>
+            <li key={step.id} className={`rounded-xl p-4 border flex items-start gap-3 ${tone}`}>
+              <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${iconTone}`}>
+                {step.approved ? (
+                  <CheckCircle2 className="w-5 h-5" />
+                ) : rejected ? (
+                  <XCircle className="w-5 h-5" />
+                ) : (
+                  <Clock className="w-5 h-5" />
+                )}
+              </span>
 
-                <h4 className="text-xs font-bold tracking-tight text-slate-900">{step.title}</h4>
-                <p className="text-[11px] mt-0.5 leading-relaxed text-slate-500">
-                  {step.subtitle}
-                </p>
-              </div>
-
-              <div className="mt-3 pt-2.5 border-t border-slate-200/60 text-[10.5px] font-medium flex items-center justify-between">
-                <span className="text-slate-500">Status:</span>
-                <span className="font-bold text-slate-800">
+              <div className="min-w-0">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{step.title}</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{step.subtitle}</p>
+                <p
+                  className={`text-sm font-medium mt-2 ${
+                    step.approved
+                      ? 'text-emerald-800 dark:text-emerald-300'
+                      : rejected
+                        ? 'text-red-800 dark:text-red-300'
+                        : 'text-slate-600 dark:text-slate-300'
+                  }`}
+                >
                   {step.approved
                     ? `Approved ${step.date ? `(${new Date(step.date).toLocaleDateString()})` : ''}`
-                    : status === 'REJECTED'
+                    : rejected
                       ? 'Rejected'
-                      : 'Pending Authorization'}
-                </span>
+                      : 'Waiting for review'}
+                </p>
               </div>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
 
       {rejectionReason && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-3.5 text-xs text-red-900 space-y-1">
-          <span className="font-bold flex items-center gap-1.5 text-red-700">
+        <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-xl p-4 text-sm text-red-900 dark:text-red-200 space-y-1.5">
+          <span className="font-semibold flex items-center gap-2 text-red-800 dark:text-red-300">
             <XCircle className="w-4 h-4" />
-            Revision Feedback from Reviewer:
+            Feedback from the reviewer
           </span>
-          <p className="pl-5 leading-relaxed font-medium">{rejectionReason}</p>
+          <p className="pl-6 leading-relaxed">{rejectionReason}</p>
         </div>
       )}
     </div>

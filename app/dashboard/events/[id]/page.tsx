@@ -131,8 +131,8 @@ export default function EventDetailPage() {
   if (!event) {
     return (
       <div className="p-16 text-center space-y-4">
-        <div className="text-slate-600 font-black text-lg">Event Not Found</div>
-        <Link href="/dashboard" className="text-xs text-[#0F2C59] underline font-bold">
+        <div className="text-slate-600 dark:text-slate-400 font-semibold text-lg">Event Not Found</div>
+        <Link href="/dashboard" className="text-xs text-brand-700 dark:text-brand-300 underline font-semibold">
           Return to Dashboard Overview
         </Link>
       </div>
@@ -147,58 +147,58 @@ export default function EventDetailPage() {
       <div>
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-black text-slate-500 hover:text-[#0F2C59] transition-colors mb-2"
+          className="inline-flex items-center gap-1.5 min-h-[40px] text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#D4AF37]" /> Back to Dashboard Overview
+          <ArrowLeft className="w-4 h-4" /> Back to overview
         </Link>
       </div>
 
-      {/* EDITORIAL HERO HEADER */}
-      <div className="bg-gradient-to-br from-[#0F2C59] via-[#162E4D] to-[#0A192F] text-white rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden border border-blue-900/50 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
-          <div className="space-y-3 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[10px] font-black uppercase tracking-wider bg-white/10 text-amber-300 px-3 py-1 rounded-full border border-white/20">
+      {/* EVENT HEADER */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
+          <div className="space-y-3 max-w-3xl min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700">
                 {event.category}
               </span>
-              <StatusBadge status={event.status} size="sm" />
+              <StatusBadge status={event.status} size="md" />
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white font-serif leading-tight">
+            <h1 className="text-2xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-50 font-serif leading-tight break-words">
               {event.name}
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-300 font-medium">
-              Registered by <strong className="text-white">{event.createdBy?.name}</strong> ({event.createdBy?.department}) • Kristu Jayanti Institute of Technology
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Registered by <strong className="font-semibold text-slate-900 dark:text-slate-100">{event.createdBy?.name}</strong> ({event.createdBy?.department}) • Kristu Jayanti Institute of Technology
             </p>
           </div>
 
-          {/* Quick Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0 relative z-10">
+          {/* Actions: one clear primary, the rest quiet */}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             {['MEDIA_HEAD', 'ADMIN'].includes(user?.role) && (
               <Link
                 href="/dashboard/assignments"
-                className="px-5 py-2.5 bg-gradient-to-r from-[#D4AF37] to-amber-500 hover:from-amber-400 hover:to-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all font-sans"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 bg-brand-600 hover:bg-brand-700 dark:bg-brand-400 dark:hover:bg-brand-300 text-white dark:text-slate-950 font-semibold text-sm rounded-xl transition-colors duration-200"
               >
-                Assign Media Team
+                Assign media team
               </Link>
             )}
 
             {['MEDIA_HEAD', 'MEDIA_MEMBER', 'ADMIN'].includes(user?.role) && (
               <Link
                 href="/dashboard/uploads"
-                className="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-xl border border-white/20 backdrop-blur-md transition-all"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm rounded-xl transition-colors duration-200"
               >
-                Upload Media
+                Upload media
               </Link>
             )}
 
             {['FACULTY', 'DEAN', 'HOD', 'COORDINATOR'].includes(user?.role) && (
               <Link
                 href={`/dashboard/reports?eventId=${event.id}`}
-                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all font-sans"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 bg-brand-600 hover:bg-brand-700 dark:bg-brand-400 dark:hover:bg-brand-300 text-white dark:text-slate-950 font-semibold text-sm rounded-xl transition-colors duration-200"
               >
-                Generate Report
+                Generate report
               </Link>
             )}
 
@@ -206,9 +206,9 @@ export default function EventDetailPage() {
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(true)}
-                className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all flex items-center gap-1.5 font-sans"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 text-clay-700 dark:text-clay-300 border border-clay-200 dark:border-clay-800 hover:bg-clay-50 dark:hover:bg-clay-950/30 font-medium text-sm rounded-xl transition-colors duration-200"
               >
-                <Trash2 className="w-4 h-4" /> Delete Event
+                <Trash2 className="w-4 h-4" /> Delete event
               </button>
             )}
           </div>
@@ -225,42 +225,42 @@ export default function EventDetailPage() {
       />
 
       {/* SECTION CARDS GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-8">
         {/* Left Column (2 Cols) */}
-        <div className="lg:col-span-2 space-y-8">
+        <div className="lg:col-span-2 space-y-5 lg:space-y-8">
           {/* EVENT DETAILS SPEC CARD */}
-          <div className="bg-white rounded-3xl border border-slate-200 p-7 shadow-lg space-y-6">
-            <h2 className="text-lg font-black text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-[#0F2C59]" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-7 shadow-sm space-y-6">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
+              <Building2 className="w-5 h-5 text-brand-700 dark:text-brand-300" />
               Event Schedule & Specifications
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-1">
-                <span className="text-[10px] font-black uppercase text-slate-400 block">Date & Time</span>
-                <div className="font-black text-slate-900 text-sm flex items-center gap-2">
-                  <CalendarDays className="w-4 h-4 text-[#0F2C59]" />
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+                <span className="text-xs font-semibold text-slate-400 block">Date & Time</span>
+                <div className="font-semibold text-slate-900 dark:text-slate-100 text-sm flex items-center gap-2">
+                  <CalendarDays className="w-4 h-4 text-brand-700 dark:text-brand-300" />
                   {new Date(event.dateTime).toLocaleString('en-IN')}
                 </div>
               </div>
 
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-1">
-                <span className="text-[10px] font-black uppercase text-slate-400 block">Venue</span>
-                <div className="font-black text-slate-900 text-sm flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-rose-600" />
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+                <span className="text-xs font-semibold text-slate-400 block">Venue</span>
+                <div className="font-semibold text-slate-900 dark:text-slate-100 text-sm flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                   {event.venue}
                 </div>
               </div>
 
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-1">
-                <span className="text-[10px] font-black uppercase text-slate-400 block">Expected Audience</span>
-                <div className="font-bold text-slate-800 text-xs">{event.expectedAudience}</div>
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+                <span className="text-xs font-semibold text-slate-400 block">Expected Audience</span>
+                <div className="font-semibold text-slate-800 dark:text-slate-100 text-xs">{event.expectedAudience}</div>
               </div>
 
-              <div className="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-1">
-                <span className="text-[10px] font-black uppercase text-amber-800 block">Coverage Deadline</span>
-                <div className="font-black text-amber-950 text-xs flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-amber-600" />
+              <div className="bg-amber-50 dark:bg-amber-950/40 p-4 rounded-2xl border border-amber-200 dark:border-amber-800 space-y-1">
+                <span className="text-xs font-semibold text-amber-800 dark:text-brand-200 block">Coverage Deadline</span>
+                <div className="font-semibold text-amber-950 text-xs flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                   {new Date(event.mediaDeadline).toLocaleString('en-IN')}
                 </div>
               </div>
@@ -270,12 +270,12 @@ export default function EventDetailPage() {
               const cg = parseChiefGuest(event.chiefGuest);
               if (!cg.name) return null;
               return (
-                <div className="pt-2 border-t border-slate-100 text-xs">
-                  <span className="text-[10px] font-black uppercase text-slate-400 block mb-1">Keynote / Chief Guest</span>
-                  <div className="font-black text-slate-900 text-sm">
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                  <span className="text-sm font-medium text-slate-400 block mb-1">Keynote / Chief Guest</span>
+                  <div className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
                     {cg.name}
                     {(cg.designation || cg.organisation) && (
-                      <span className="text-xs text-slate-600 font-semibold block sm:inline sm:ml-2">
+                      <span className="text-xs text-slate-600 dark:text-slate-400 font-semibold block sm:inline sm:ml-2">
                         ({[cg.designation, cg.organisation].filter(Boolean).join(', ')})
                       </span>
                     )}
@@ -285,22 +285,22 @@ export default function EventDetailPage() {
             })()}
 
             {event.posterFileId && (
-              <div className="pt-2 border-t border-slate-100 text-xs space-y-2">
-                <span className="text-[10px] font-black uppercase text-slate-400 block">Event Poster</span>
-                <div className="max-w-md rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs space-y-2">
+                <span className="text-xs font-semibold text-slate-400 block">Event Poster</span>
+                <div className="max-w-md rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-md">
                   <img
                     src={`/api/media/file/${event.posterFileId}`}
                     alt={`${event.name} Poster`}
-                    className="w-full max-h-72 object-contain bg-slate-50"
+                    className="w-full max-h-72 object-contain bg-slate-50 dark:bg-slate-800/60"
                   />
                 </div>
               </div>
             )}
 
             {event.specialInstructions && (
-              <div className="pt-2 border-t border-slate-100 text-xs">
-                <span className="text-[10px] font-black uppercase text-slate-400 block mb-1">Special Instructions for Media Team</span>
-                <p className="text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200 font-medium italic leading-relaxed">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                <span className="text-sm font-medium text-slate-400 block mb-1">Special Instructions for Media Team</span>
+                <p className="text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 font-medium italic leading-relaxed">
                   "{event.specialInstructions}"
                 </p>
               </div>
@@ -309,25 +309,25 @@ export default function EventDetailPage() {
 
           {/* DIGNITARIES TABLE */}
           {dignitaries.length > 0 && (
-            <div className="bg-white rounded-3xl border border-slate-200 p-7 shadow-lg space-y-4">
-              <h2 className="text-lg font-black text-slate-900 border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-7 shadow-sm space-y-4">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 border-b border-slate-100 dark:border-slate-800 pb-3">
                 Visiting Dignitaries & Resource Persons ({dignitaries.length})
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-500 font-black uppercase text-[10px]">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 font-semibold text-xs">
                     <tr>
                       <th className="p-3">Dignitary Name</th>
                       <th className="p-3">Designation</th>
                       <th className="p-3">Organisation / Affiliation</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-semibold text-slate-800">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-semibold text-slate-800 dark:text-slate-100">
                     {dignitaries.map((d: any, idx: number) => (
-                      <tr key={idx} className="hover:bg-slate-50">
-                        <td className="p-3 font-black text-slate-900">{d.name}</td>
-                        <td className="p-3 text-slate-600">{d.designation}</td>
-                        <td className="p-3 text-slate-600">{d.organisation}</td>
+                      <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-800">
+                        <td className="p-3 font-semibold text-slate-900 dark:text-slate-100">{d.name}</td>
+                        <td className="p-3 text-slate-600 dark:text-slate-400">{d.designation}</td>
+                        <td className="p-3 text-slate-600 dark:text-slate-400">{d.organisation}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -337,21 +337,21 @@ export default function EventDetailPage() {
           )}
 
           {/* MEDIA ASSETS GALLERY */}
-          <div className="bg-white rounded-3xl border border-slate-200 p-7 shadow-lg space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-lg font-black text-slate-900">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-7 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 Uploaded Media Assets ({event.mediaAssets.length})
               </h2>
-              <span className="text-xs font-bold text-slate-400">Google Drive Storage</span>
+              <span className="text-xs font-semibold text-slate-400">Google Drive Storage</span>
             </div>
 
             {event.mediaAssets.length === 0 ? (
-              <div className="p-12 text-center space-y-3 border-2 border-dashed border-slate-200 rounded-2xl">
-                <p className="text-xs text-slate-500 font-bold">No media assets uploaded yet for this event.</p>
+              <div className="p-12 text-center space-y-3 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl">
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">No media assets uploaded yet for this event.</p>
                 {['MEDIA_HEAD', 'MEDIA_MEMBER', 'FACULTY', 'ADMIN'].includes(user?.role) && (
                   <Link
                     href="/dashboard/uploads"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0F2C59] text-white text-xs font-black uppercase tracking-wider rounded-xl shadow transition-colors font-sans"
+                    className="inline-flex items-center gap-2 px-5 min-h-[44px] bg-brand-600 text-white text-sm font-semibold rounded-xl shadow transition-colors font-sans"
                   >
                     <UploadCloud className="w-4 h-4" /> Upload Media Now
                   </Link>
@@ -360,23 +360,23 @@ export default function EventDetailPage() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {event.mediaAssets.map((asset) => (
-                  <div key={asset.id} className="border border-slate-200 rounded-2xl p-4 bg-slate-50 space-y-3 text-xs shadow-sm hover:shadow-md transition-all">
+                  <div key={asset.id} className="border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 space-y-3 text-xs shadow-sm hover:shadow-md transition-all">
                     <div className="flex items-center justify-between">
-                      <span className="font-black text-slate-900 truncate max-w-[200px]">{asset.fileName}</span>
-                      <span className="text-[10px] font-extrabold uppercase bg-blue-100 text-[#0F2C59] px-2.5 py-0.5 rounded-full border border-blue-200">
+                      <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[200px]">{asset.fileName}</span>
+                      <span className="text-xs font-semibold bg-blue-100 dark:bg-blue-900/40 text-brand-700 dark:text-brand-300 px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-800">
                         {asset.fileType}
                       </span>
                     </div>
 
-                    {asset.caption && <p className="text-xs text-slate-600 italic">"{asset.caption}"</p>}
+                    {asset.caption && <p className="text-xs text-slate-600 dark:text-slate-400 italic">"{asset.caption}"</p>}
 
-                    <div className="pt-2 flex items-center justify-between border-t border-slate-200 text-[11px]">
-                      <span className="text-slate-500 font-medium">By {asset.uploader?.name}</span>
+                    <div className="pt-2 flex items-center justify-between border-t border-slate-200 dark:border-slate-700 text-xs">
+                      <span className="text-slate-500 dark:text-slate-400 font-medium">By {asset.uploader?.name}</span>
                       <a
                         href={`/api/media/file/${asset.fileId}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-black text-[#0F2C59] hover:underline flex items-center gap-1"
+                        className="font-semibold text-brand-700 dark:text-brand-300 hover:underline flex items-center gap-1"
                       >
                         <Download className="w-3.5 h-3.5" /> Download Stream
                       </a>
@@ -391,10 +391,10 @@ export default function EventDetailPage() {
         {/* Right Column (1 Col): Assignments & Approvals */}
         <div className="space-y-8">
           {/* MEDIA TEAM ASSIGNMENTS */}
-          <div className="bg-white rounded-3xl border border-slate-200 p-7 shadow-lg space-y-4">
-            <h2 className="text-lg font-black text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-7 shadow-sm space-y-4">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
               <span>Assigned Media Team</span>
-              <Users className="w-5 h-5 text-[#0F2C59]" />
+              <Users className="w-5 h-5 text-brand-700 dark:text-brand-300" />
             </h2>
 
             {event.assignments.length === 0 ? (
@@ -402,12 +402,12 @@ export default function EventDetailPage() {
             ) : (
               <div className="space-y-3">
                 {event.assignments.map((a) => (
-                  <div key={a.id} className="flex items-center justify-between p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-xs">
+                  <div key={a.id} className="flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs">
                     <div>
-                      <span className="font-black text-slate-900 block">{a.user?.name}</span>
-                      <span className="text-[10px] text-slate-500">{a.user?.role}</span>
+                      <span className="font-semibold text-slate-900 dark:text-slate-100 block">{a.user?.name}</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">{a.user?.role}</span>
                     </div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-brand-200 border border-amber-300 dark:border-amber-700">
                       {a.roleInEvent}
                     </span>
                   </div>
@@ -429,50 +429,50 @@ export default function EventDetailPage() {
       {/* DELETE CONFIRMATION MODAL (ADMIN ONLY) */}
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-rose-200 space-y-6">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-sm border border-rose-200 dark:border-rose-800 space-y-6">
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-rose-100 rounded-2xl text-rose-600 shrink-0">
+              <div className="p-3 bg-rose-100 dark:bg-rose-900/40 rounded-2xl text-rose-600 dark:text-rose-400 shrink-0">
                 <AlertCircle className="w-7 h-7" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-lg font-black text-slate-900 font-serif">
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 font-serif">
                   Delete Event
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Are you sure you want to permanently delete this event? This action cannot be undone.
                 </p>
               </div>
             </div>
 
             {/* Event Summary Card in Modal */}
-            <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs space-y-2">
+            <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-400 uppercase text-[10px]">Event Name</span>
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                <span className="font-semibold text-slate-400 text-xs">Event Name</span>
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
                   {event.category}
                 </span>
               </div>
-              <p className="font-black text-slate-900 text-sm">
+              <p className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
                 {event.name}
               </p>
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 text-[11px] text-slate-600">
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-400">
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Date:</span>
+                  <span className="text-slate-400 block text-xs">Date:</span>
                   {new Date(event.dateTime).toLocaleDateString('en-IN')}
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Venue:</span>
+                  <span className="text-slate-400 block text-xs">Venue:</span>
                   {event.venue}
                 </div>
               </div>
             </div>
 
-            <div className="bg-rose-50 border border-rose-200 rounded-xl p-3 text-[11px] text-rose-700 leading-relaxed">
+            <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl p-3 text-xs text-rose-700 dark:text-rose-300 leading-relaxed">
               <strong>Warning:</strong> Deleting this event will permanently remove its assigned media personnel, uploaded media assets, approval history, and generated reports. This action will be recorded in the System Audit Logs.
             </div>
 
             {deleteError && (
-              <div className="p-3 bg-red-100 border border-red-300 rounded-xl text-red-800 text-xs font-semibold">
+              <div className="p-3 bg-red-100 dark:bg-red-900/40 border border-red-300 dark:border-red-700 rounded-xl text-red-800 dark:text-red-300 text-xs font-semibold">
                 {deleteError}
               </div>
             )}
@@ -488,7 +488,7 @@ export default function EventDetailPage() {
                   }
                 }}
                 disabled={deleting}
-                className="px-5 py-2.5 text-xs font-bold text-slate-600 hover:text-slate-900 rounded-xl transition-colors disabled:opacity-50"
+                className="px-5 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -496,7 +496,7 @@ export default function EventDetailPage() {
                 type="button"
                 onClick={handleDelete}
                 disabled={deleting}
-                className="px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all flex items-center gap-2 disabled:opacity-50"
+                className="px-6 min-h-[44px] bg-clay-600 hover:bg-clay-700 text-white font-semibold text-sm rounded-xl shadow-sm transition-all flex items-center gap-2 disabled:opacity-50"
               >
                 {deleting ? (
                   <>

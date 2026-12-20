@@ -2,86 +2,139 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===== Eucalyptus & Linen design tokens ===== */
 :root {
-  /* Centralized Institutional Design Tokens */
-  --brand-primary: #0F2C59;
-  /* Kristu Jayanti Royal Navy */
-  --brand-secondary: #162E4D;
-  /* Deep Slate Navy */
-  --brand-accent: #D4AF37;
-  /* Official Institutional Gold */
-  --brand-accent-hover: #B89628;
-  /* Deep Gold */
-  --brand-dark: #0A192F;
-  /* Dark Midnight */
-  --background: #F8FAFC;
-  /* Warm Slate Light Background */
+  --brand-primary: #2F6F66;        /* Eucalyptus */
+  --brand-secondary: #265A53;      /* Deep eucalyptus */
+  --brand-accent: #C0694A;         /* Clay: "needs you" highlights only */
+  --brand-accent-hover: #A4553A;
+  --brand-dark: #0F1A19;           /* Night pine */
+  --background: #F5F3EE;           /* Linen */
   --surface: #FFFFFF;
-  /* Pure White Card Surface */
-  --surface-muted: #F1F5F9;
-  /* Light Muted Surface */
-  --text-primary: #0F172A;
-  /* Slate 900 Text */
-  --text-secondary: #475569;
-  /* Slate 600 Text */
-  --border: #E2E8F0;
-  /* Slate 200 Border */
-  --success: #059669;
-  /* Emerald 600 */
-  --warning: #D97706;
-  /* Amber 600 */
-  --danger: #DC2626;
-  /* Red 600 */
-  --info: #2563EB;
-  /* Blue 600 */
+  --surface-muted: #ECEEE9;
+  --text-primary: #172524;         /* Pine ink */
+  --text-secondary: #53655F;
+  --border: #DDE3DE;
+  --success: #4A8C64;
+  --warning: #B98425;
+  --danger: #B54B42;
+  --info: #5675A3;                 /* Dusk */
 
-  --foreground-rgb: 15, 23, 42;
-  --background-rgb: 248, 250, 252;
+  --foreground-rgb: 23, 37, 36;
+  --background-rgb: 245, 243, 238;
+  --grain-opacity: 0.045;
 }
 
-body {
-  color: var(--text-primary);
-  background: var(--background);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+:root { color-scheme: light; }
+
+.dark {
+  color-scheme: dark;
+  --brand-primary: #74BAAD;        /* Mint */
+  --brand-secondary: #94BFB2;
+  --brand-accent: #E39A7C;         /* Soft clay */
+  --brand-accent-hover: #D68768;
+  --background: #0F1A19;           /* Night pine */
+  --surface: #172524;
+  --surface-muted: #223432;
+  --text-primary: #E3EEEB;
+  --text-secondary: #9DB3AD;
+  --border: #2C4440;
+  --foreground-rgb: 227, 238, 235;
+  --background-rgb: 15, 26, 25;
+  --grain-opacity: 0.06;
 }
 
-/* Institutional Design System Utilities - KJusys ERP Theme */
+/* ===== Base typography, focus, selection, paper texture ===== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2 {
+  font-family: theme('fontFamily.serif');
+  letter-spacing: -0.01em;
+}
+
+table, .tabular-nums-all {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: #BCD8CF;
+  color: #172524;
+}
+
+.dark ::selection {
+  background: #2F6F66;
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* iOS Safari zooms into inputs smaller than 16px */
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* Faint paper grain over the whole page; never blocks taps */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.15 0 0 0 0 0.14 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark body::before {
+  filter: invert(1);
+}
+
+@media print {
+  body::before { display: none !important; }
+}
+
 .glass-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 3px 0 rgba(15, 44, 89, 0.05);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px 0 rgba(23, 37, 36, 0.06);
   border-radius: 0.75rem;
 }
 
 .glass-card-dark {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 3px 0 rgba(15, 44, 89, 0.05);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px 0 rgba(23, 37, 36, 0.06);
   border-radius: 0.75rem;
 }
 
 .glass-nav {
-  background: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
-  box-shadow: 0 1px 3px 0 rgba(15, 44, 89, 0.05);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px 0 rgba(23, 37, 36, 0.06);
 }
 
 .erp-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
-  box-shadow: 0 1px 3px 0 rgba(15, 44, 89, 0.05);
+  box-shadow: 0 1px 3px 0 rgba(23, 37, 36, 0.06);
 }
 
 .erp-table-header {
-  background-color: #F8FAFC;
-  color: #334155;
+  background-color: var(--surface-muted);
+  color: var(--text-secondary);
   font-weight: 600;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid var(--border);
 }
 
 /* Custom Scrollbar */
@@ -91,16 +144,33 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: #ECEEE9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #94A3B8;
+  background: #93A39D;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0F2C59;
+  background: #2F6F66;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0F1A19;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3A4D48;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #74BAAD;
+}
+
+/* Report preview is a paper document: it must stay light for PDF/Word/print export */
+.print-area {
+  color-scheme: light;
 }
 
 /* Print Isolation for KJIT Academic Reports */

@@ -28,7 +28,7 @@ export default function KjitLogo({
     md: 'h-11 sm:h-12',
     lg: 'h-14 sm:h-16',
     xl: 'h-18 sm:h-20',
-    header: 'h-[65px] sm:h-[76px]',
+    header: 'h-10 sm:h-12',
     hero: 'h-14 sm:h-16',
     login: 'h-12 sm:h-14',
     report: 'h-12 sm:h-14',
@@ -38,8 +38,8 @@ export default function KjitLogo({
 
   // Subtitle styling per variant/theme
   const subtitleInstStyle = isDarkTheme
-    ? 'text-amber-400 font-extrabold'
-    : 'text-[#0F2C59] font-black dark:text-amber-400';
+    ? 'text-brand-300 font-semibold'
+    : 'text-brand-700 font-semibold dark:text-brand-300';
 
   const subtitleDotStyle = isDarkTheme
     ? 'text-slate-400 font-bold'
@@ -47,7 +47,7 @@ export default function KjitLogo({
 
   const subtitlePortalStyle = isDarkTheme
     ? 'text-slate-200 font-mono font-bold text-[9.5px] sm:text-[10.5px]'
-    : 'text-[#003366] font-mono font-bold text-[9.5px] sm:text-[10.5px] dark:text-slate-300';
+    : 'text-brand-700 font-mono font-bold text-[9.5px] sm:text-[10.5px] dark:text-slate-300';
 
   return (
     <div className={`flex flex-col items-start gap-0.5 select-none ${className}`}>
@@ -56,13 +56,13 @@ export default function KjitLogo({
         src="/images/kjit-logo.png"
         alt="Kristu Jayanti (Deemed to be University)"
         className={`${imgHeight} w-auto max-w-full object-contain transition-all duration-300 group-hover:scale-[1.01] ${
-          isDarkTheme ? 'brightness-0 invert drop-shadow-[0_1px_2px_rgba(255,255,255,0.2)]' : 'brightness-0 drop-shadow-[0_1px_1px_rgba(0,0,0,0.1)]'
+          isDarkTheme ? 'brightness-0 invert' : 'brightness-0 opacity-90'
         }`}
       />
 
       {/* Supporting Institute & Department Badge Subtitle */}
       {showSubtitle && layout === 'full' && (
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] tracking-widest uppercase pl-0.5 leading-tight mt-0.5">
+        <div className={`${size === 'header' ? 'hidden md:flex' : 'flex'} flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] tracking-wide uppercase pl-0.5 leading-tight mt-0.5`}>
           <span className={`${subtitleInstStyle} font-sans`}>
             KRISTU JAYANTI INSTITUTE OF TECHNOLOGY
           </span>

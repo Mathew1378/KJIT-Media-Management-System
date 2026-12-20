@@ -38,7 +38,7 @@ export default async function ProfilePage() {
 
   const roleColors: Record<string, { bg: string; text: string; border: string }> = {
     ADMIN: { bg: 'bg-purple-50 dark:bg-purple-950/40', text: 'text-purple-900 dark:text-purple-300', border: 'border-purple-200 dark:border-purple-800' },
-    FACULTY: { bg: 'bg-blue-50 dark:bg-blue-950/40', text: 'text-[#0F2C59] dark:text-blue-300', border: 'border-blue-200 dark:border-blue-800' },
+    FACULTY: { bg: 'bg-blue-50 dark:bg-blue-950/40', text: 'text-brand-700 dark:text-brand-300', border: 'border-blue-200 dark:border-blue-800' },
     MEDIA_HEAD: { bg: 'bg-amber-50 dark:bg-amber-950/40', text: 'text-amber-900 dark:text-amber-300', border: 'border-amber-200 dark:border-amber-800' },
     MEDIA_MEMBER: { bg: 'bg-teal-50 dark:bg-teal-950/40', text: 'text-teal-900 dark:text-teal-300', border: 'border-teal-200 dark:border-teal-800' },
     DEAN: { bg: 'bg-indigo-50 dark:bg-indigo-950/40', text: 'text-indigo-900 dark:text-indigo-300', border: 'border-indigo-200 dark:border-indigo-800' },
@@ -83,7 +83,7 @@ export default async function ProfilePage() {
             </div>
 
             <div className="flex flex-col items-center text-center py-4 space-y-3">
-              <div className="w-20 h-20 rounded-full bg-[#0F2C59] dark:bg-blue-600 text-white flex items-center justify-center font-black text-2xl shadow-md shrink-0">
+              <div className="w-20 h-20 rounded-full bg-brand-600 dark:bg-blue-600 text-white flex items-center justify-center font-black text-2xl shadow-md shrink-0">
                 {initials}
               </div>
               <div className="space-y-1">
@@ -145,7 +145,7 @@ export default async function ProfilePage() {
               <div className="pt-2">
                 <Link
                   href="/dashboard/profile/change-password"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0F2C59] hover:bg-[#162E4D] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow transition-all font-sans"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow transition-all font-sans"
                 >
                   Update Password
                   <ArrowRight className="w-3.5 h-3.5" />

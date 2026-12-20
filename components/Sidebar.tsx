@@ -3,20 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  LayoutDashboard,
-  CalendarDays,
-  PlusCircle,
-  Users,
-  UploadCloud,
-  FileCheck,
-  FileSpreadsheet,
-  ShieldAlert,
-  UserPlus,
-  BookOpen,
-  HardDrive,
-  Share2,
-} from 'lucide-react';
+import { HardDrive } from 'lucide-react';
+import { getNavItems } from './navItems';
 
 interface SidebarProps {
   userRole?: string;
@@ -25,144 +13,74 @@ interface SidebarProps {
 
 export default function Sidebar({ userRole = 'FACULTY', permissions = [] }: SidebarProps) {
   const pathname = usePathname();
-
-  const isPermitted = (permCode: string) => {
-    return permissions.includes(permCode);
-  };
-
-  const navItems = [
-    {
-      label: 'Dashboard Overview',
-      href: '/dashboard',
-      icon: LayoutDashboard,
-      show: isPermitted('dashboard:view'),
-    },
-    {
-      label: 'User Management',
-      href: '/dashboard/admin/users',
-      icon: UserPlus,
-      show: isPermitted('users:manage'),
-    },
-    {
-      label: 'System Audit Logs',
-      href: '/dashboard/admin/audit-logs',
-      icon: ShieldAlert,
-      show: isPermitted('audit:view'),
-    },
-    {
-      label: 'Active User Directory',
-      href: '/dashboard/directory',
-      icon: BookOpen,
-      show: isPermitted('directory:view') && userRole === 'ADMIN',
-    },
-    {
-      label: 'Register Event',
-      href: '/dashboard/events/new',
-      icon: PlusCircle,
-      show: isPermitted('events:create'),
-    },
-    {
-      label: 'Team Assignments',
-      href: '/dashboard/assignments',
-      icon: Users,
-      show: isPermitted('assignments:manage'),
-    },
-    {
-      label: 'Upload Media Assets',
-      href: '/dashboard/uploads',
-      icon: UploadCloud,
-      show: isPermitted('media:upload'),
-    },
-    {
-      label: 'Department Approvals',
-      href: '/dashboard/approvals',
-      icon: FileCheck,
-      show: isPermitted('approvals:view'),
-    },
-    {
-      label: 'Social Media Desk',
-      href: '/dashboard/social-media',
-      icon: Share2,
-      show: isPermitted('social:manage'),
-    },
-    {
-      label: 'Academic Reports',
-      href: '/dashboard/reports',
-      icon: FileSpreadsheet,
-      show: isPermitted('reports:generate') && userRole !== 'ADMIN',
-    },
-    {
-      label: 'Calendar / Schedule',
-      href: '/dashboard/calendar',
-      icon: CalendarDays,
-      show: isPermitted('calendar:view'),
-    },
-  ];
+  const navItems = getNavItems(userRole, permissions);
 
   return (
-    <aside className="w-64 bg-white border-r border-slate-200 min-h-[calc(100vh-3.75rem)] p-4 flex flex-col justify-between shadow-sm shrink-0">
-      <div className="space-y-5">
-        {/* Active Workspace Info Card */}
-        <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-slate-800 space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              Active Workspace
-            </span>
-          </div>
-          <div className="font-bold text-xs text-[#0F2C59]">
-            Kristu Jayanti Institute of Technology Media Management
-          </div>
-          <div className="text-[10.5px] text-slate-500 font-medium">
-            Role: <span className="font-bold text-[#0F2C59]">{userRole.replace('_', ' ')}</span>
-          </div>
+    <aside className="hidden lg:flex w-64 shrink-0 self-stretch flex-col justify-between bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4">
+      <div className="space-y-6">
+        {/* Workspace */}
+        <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
+          <p className="text-xs text-slate-500 dark:text-slate-400">Media workspace</p>
+          <p className="text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
+            Kristu Jayanti Institute of Technology
+          </p>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-brand-400/10 border border-brand-200 dark:border-brand-800 px-2.5 py-0.5 text-xs font-medium text-brand-800 dark:text-brand-300">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+            {userRole.replace('_', ' ')}
+          </span>
         </div>
 
-        {/* Navigation Section */}
-        <div>
-          <p className="px-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
-            ERP Navigation
-          </p>
-          <nav className="space-y-1">
-            {navItems
-              .filter((item) => item.show)
-              .map((item) => {
-                const Icon = item.icon;
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-xs transition-all ${isActive
-                        ? 'bg-blue-50 text-[#0F2C59] font-bold border-l-4 border-[#0F2C59] shadow-none'
-                        : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-[#0F2C59]'
-                      }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#0F2C59]' : 'text-slate-400'}`} />
-                      <span>{item.label}</span>
-                    </div>
-                  </Link>
-                );
-              })}
-          </nav>
-        </div>
+        {/* Navigation */}
+        <nav aria-label="Main" className="space-y-0.5">
+          <p className="px-3 pb-1 text-xs font-medium text-slate-400 dark:text-slate-500">Menu</p>
+          {navItems
+            .filter((item) => item.show)
+            .map((item) => {
+              const Icon = item.icon;
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-lg text-sm transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-brand-50 dark:bg-brand-400/10 text-brand-800 dark:text-brand-300 font-semibold'
+                      : 'text-slate-600 dark:text-slate-400 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-brand-600 dark:bg-brand-400"
+                    />
+                  )}
+                  <Icon
+                    className={`w-[18px] h-[18px] shrink-0 ${
+                      isActive ? 'text-brand-700 dark:text-brand-300' : 'text-slate-400 dark:text-slate-500'
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+        </nav>
       </div>
 
-      {/* Google Drive Status Footer */}
-      <div className="pt-3 border-t border-slate-200">
-        <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-[10.5px] text-slate-600 space-y-1">
-          <div className="flex items-center justify-between font-bold text-slate-900">
-            <span className="flex items-center gap-1.5 text-[10px]">
-              <HardDrive className="w-3.5 h-3.5 text-[#0F2C59]" />
-              Drive Storage Engine
+      {/* Drive status */}
+      <div className="pt-4 mt-6 border-t border-slate-200 dark:border-slate-800">
+        <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-100">
+              <HardDrive className="w-4 h-4 text-brand-600 dark:text-brand-300" />
+              Drive storage
             </span>
-            <span className="text-[9px] bg-emerald-50 text-emerald-800 font-bold px-1.5 py-0.5 rounded border border-emerald-200">
-              Active v3
+            <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-full">
+              Active
             </span>
           </div>
-          <p className="text-[9.5px] text-slate-500 leading-tight">
-            Synced to official Kristu Jayanti Institute of Technology Google Drive cloud folder.
+          <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            Synced to the official Kristu Jayanti Institute of Technology Google Drive folder.
           </p>
         </div>
       </div>

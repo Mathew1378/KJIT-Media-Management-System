@@ -198,24 +198,24 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto">
+    <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-end sm:items-center justify-center p-0 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Publishing workspace">
+      <div className="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 max-w-4xl w-full max-h-[94vh] flex flex-col overflow-hidden sm:my-auto">
         {/* WORKSPACE TOP BAR */}
-        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-[#0F2C59] text-white flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-pink-500/20 border border-pink-400/30 flex items-center justify-center shrink-0">
-              <Share2 className="w-5 h-5 text-pink-300" />
+            <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-400/10 flex items-center justify-center shrink-0">
+              <Share2 className="w-5 h-5 text-brand-700 dark:text-brand-300" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-widest bg-pink-500/20 text-pink-200 px-2 py-0.5 rounded border border-pink-400/30">
-                  Approved Reel Workspace
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-medium bg-brand-50 dark:bg-brand-400/10 text-brand-800 dark:text-brand-300 px-2.5 py-1 rounded-full border border-brand-200 dark:border-brand-800">
+                  Publishing workspace
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-widest bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-400/30 flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3" /> Fully Approved
+                <span className="text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5" /> Fully approved
                 </span>
               </div>
-              <h2 className="text-base sm:text-lg font-bold text-white tracking-tight mt-0.5">
+              <h2 className="font-serif text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-50 mt-1">
                 {event.name}
               </h2>
             </div>
@@ -223,7 +223,8 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
 
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+            aria-label="Close"
+            className="w-11 h-11 shrink-0 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -233,16 +234,16 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
           {msg && (
             <div
-              className={`p-3.5 rounded-xl border text-xs font-medium flex items-center gap-2 ${
+              className={`p-3.5 rounded-xl border text-sm flex items-center gap-2 ${
                 msg.type === 'success'
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                   : 'bg-red-50 text-red-800 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800'
               }`}
             >
               {msg.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               ) : (
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+                <AlertCircle className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
               )}
               <span>{msg.text}</span>
             </div>
@@ -253,17 +254,17 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
             {/* LEFT COLUMN: EVENT DETAILS & APPROVAL PROOF (5 COLS) */}
             <div className="lg:col-span-5 space-y-5">
               {/* Event Metadata Card */}
-              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60 space-y-3 text-xs">
-                <div className="font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center justify-between">
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60 space-y-3 text-sm">
+                <div className="font-semibold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center justify-between">
                   <span>Structured Event Facts</span>
-                  <span className="bg-blue-50 text-[#0F2C59] font-bold text-[10px] px-2 py-0.5 rounded border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800">
+                  <span className="bg-slate-100 text-slate-700 font-medium text-xs px-2.5 py-1 rounded-full border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
                     {event.category}
                   </span>
                 </div>
 
                 <div className="space-y-2 text-slate-700 dark:text-slate-300">
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-3.5 h-3.5 text-[#0F2C59] dark:text-blue-400 shrink-0" />
+                    <Calendar className="w-3.5 h-3.5 text-brand-600 dark:text-brand-300 shrink-0" />
                     <span>
                       {new Date(event.dateTime).toLocaleDateString('en-IN', {
                         weekday: 'short',
@@ -275,31 +276,31 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#0F2C59] dark:text-blue-400 shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-brand-600 dark:text-brand-300 shrink-0" />
                     <span>{event.venue}</span>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <Building2 className="w-3.5 h-3.5 text-[#0F2C59] dark:text-blue-400 shrink-0" />
+                    <Building2 className="w-3.5 h-3.5 text-brand-600 dark:text-brand-300 shrink-0" />
                     <span>{event.createdBy?.department || 'School of Computer Science & Technology'}</span>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <Users className="w-3.5 h-3.5 text-[#0F2C59] dark:text-blue-400 shrink-0" />
+                    <Users className="w-3.5 h-3.5 text-brand-600 dark:text-brand-300 shrink-0" />
                     <span>Target Audience: {event.expectedAudience}</span>
                   </div>
 
                   {event.chiefGuest && (
                     <div className="pt-1 border-t border-slate-200 dark:border-slate-700">
-                      <span className="font-bold text-slate-900 dark:text-white">Chief Guest:</span>{' '}
+                      <span className="font-semibold text-slate-900 dark:text-white">Chief Guest:</span>{' '}
                       {formatChiefGuest(event.chiefGuest)}
                     </div>
                   )}
 
                   {dignitaries.length > 0 && (
                     <div className="pt-1">
-                      <span className="font-bold text-slate-900 dark:text-white block mb-1">Dignitaries:</span>
-                      <ul className="space-y-1 list-disc list-inside text-[11px] text-slate-600 dark:text-slate-400">
+                      <span className="font-semibold text-slate-900 dark:text-white block mb-1">Dignitaries:</span>
+                      <ul className="space-y-1 list-disc list-inside text-xs text-slate-600 dark:text-slate-400">
                         {dignitaries.map((d, idx) => (
                           <li key={idx}>
                             <span className="font-semibold text-slate-800 dark:text-slate-200">{d.name}</span> ({d.designation}, {d.organisation})
@@ -310,7 +311,7 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                   )}
 
                   {event.specialInstructions && (
-                    <div className="pt-2 text-[11px] text-slate-500 dark:text-slate-400 italic bg-white dark:bg-slate-900 p-2 rounded border border-slate-200 dark:border-slate-800">
+                    <div className="pt-2 text-xs text-slate-500 dark:text-slate-400 italic bg-white dark:bg-slate-900 p-2 rounded border border-slate-200 dark:border-slate-800">
                       "{event.specialInstructions}"
                     </div>
                   )}
@@ -319,33 +320,33 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
 
               {/* Completed Approval Chain Proof */}
               <div className="bg-emerald-50/70 dark:bg-emerald-950/30 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 space-y-2.5 text-xs">
-                <div className="font-bold text-emerald-900 dark:text-emerald-300 flex items-center justify-between">
+                <div className="font-semibold text-emerald-900 dark:text-emerald-300 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Departmental Approval Chain
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> Departmental Approval Chain
                   </span>
-                  <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded border border-emerald-300">
+                  <span className="text-xs bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded border border-emerald-300 dark:border-emerald-700">
                     COMPLETE
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-center text-[10.5px]">
+                <div className="grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="bg-white dark:bg-slate-900 p-2 rounded-lg border border-emerald-200 dark:border-emerald-800">
-                    <div className="font-bold text-slate-900 dark:text-white">Dean</div>
-                    <div className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center justify-center gap-1 mt-0.5">
+                    <div className="font-semibold text-slate-900 dark:text-white">Dean</div>
+                    <div className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center justify-center gap-1 mt-0.5">
                       <Check className="w-3 h-3" /> Approved
                     </div>
                   </div>
 
                   <div className="bg-white dark:bg-slate-900 p-2 rounded-lg border border-emerald-200 dark:border-emerald-800">
-                    <div className="font-bold text-slate-900 dark:text-white">HOD</div>
-                    <div className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center justify-center gap-1 mt-0.5">
+                    <div className="font-semibold text-slate-900 dark:text-white">HOD</div>
+                    <div className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center justify-center gap-1 mt-0.5">
                       <Check className="w-3 h-3" /> Approved
                     </div>
                   </div>
 
                   <div className="bg-white dark:bg-slate-900 p-2 rounded-lg border border-emerald-200 dark:border-emerald-800">
-                    <div className="font-bold text-slate-900 dark:text-white">Coordinator</div>
-                    <div className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center justify-center gap-1 mt-0.5">
+                    <div className="font-semibold text-slate-900 dark:text-white">Coordinator</div>
+                    <div className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center justify-center gap-1 mt-0.5">
                       <Check className="w-3 h-3" /> Approved
                     </div>
                   </div>
@@ -354,21 +355,21 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
 
               {/* Final Reel Media Card */}
               <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-                <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Video className="w-4 h-4 text-blue-600" /> Approved Final Reel
+                <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Video className="w-4 h-4 text-brand-600 dark:text-brand-300" /> Approved final reel
                 </div>
 
                 {finalReel ? (
                   <div className="bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 space-y-2">
                     <div className="flex items-center justify-between text-slate-800 dark:text-slate-200 font-semibold truncate">
                       <span className="truncate">{finalReel.fileName}</span>
-                      <span className="text-[10px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.5 rounded">
+                      <span className="text-xs bg-brand-50 dark:bg-brand-400/10 text-brand-800 dark:text-brand-300 font-medium px-2 py-0.5 rounded-full">
                         FINAL_REEL
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Path: <span className="font-mono text-[10px]">{finalReel.drivePath || 'KJIT/FinalReel.mp4'}</span>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Path: <span className="font-mono text-xs">{finalReel.drivePath || 'KJIT/FinalReel.mp4'}</span>
                     </p>
 
                     <div className="pt-1">
@@ -376,7 +377,7 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                         href={finalReel.fileId.startsWith('http') ? finalReel.fileId : `https://drive.google.com/file/d/${finalReel.fileId}/view`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0F2C59] text-white text-xs font-bold rounded-lg hover:bg-[#162E4D] transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-600 text-white text-sm font-semibold rounded-lg hover:bg-brand-700 transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" /> View/Download Approved Reel
                       </a>
@@ -391,13 +392,13 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
             {/* RIGHT COLUMN: AI CAPTION GENERATOR & PUBLISHING CONTROLS (7 COLS) */}
             <div className="lg:col-span-7 space-y-5">
               {/* AI Caption Generator Box */}
-              <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+              <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-purple-600 dark:text-purple-400" /> AI Reel Caption Generator
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-brand-600 dark:text-brand-300" /> AI caption draft
                     </h3>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Generates caption strictly from database verified facts without hallucinating unverified info.
                     </p>
                   </div>
@@ -405,7 +406,7 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                   <button
                     onClick={handleGenerateCaption}
                     disabled={generatingCaption}
-                    className="px-3.5 py-2 bg-purple-700 hover:bg-purple-800 dark:bg-purple-600 dark:hover:bg-purple-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-1.5 shrink-0"
+                    className="px-4 min-h-[44px] bg-brand-600 hover:bg-brand-700 dark:bg-brand-400 dark:hover:bg-brand-300 text-white dark:text-slate-950 font-semibold text-sm rounded-xl transition-colors duration-200 flex items-center gap-1.5 shrink-0 disabled:opacity-60"
                   >
                     <Sparkles className={`w-3.5 h-3.5 ${generatingCaption ? 'animate-spin' : ''}`} />
                     {generatingCaption ? 'Generating Caption...' : 'Generate AI Caption'}
@@ -414,16 +415,16 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
 
                 <div>
                   <div className="flex items-center justify-between mb-1 text-xs">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-semibold text-slate-700 dark:text-slate-300">
                       Reel Caption (Editable before saving)
                     </label>
 
                     {caption && (
                       <button
                         onClick={handleCopyCaption}
-                        className="text-[11px] font-semibold text-purple-700 dark:text-purple-400 hover:underline flex items-center gap-1"
+                        className="text-sm font-medium text-brand-700 dark:text-brand-300 hover:underline flex items-center gap-1 min-h-[36px]"
                       >
-                        {copiedCaption ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                        {copiedCaption ? <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3 h-3" />}
                         {copiedCaption ? 'Copied!' : 'Copy to Clipboard'}
                       </button>
                     )}
@@ -434,12 +435,12 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                     value={caption}
                     onChange={(e) => setCaption(e.target.value)}
                     placeholder="Click 'Generate AI Caption' or type/paste your approved social media caption here..."
-                    className="w-full p-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-purple-600 focus:outline-none font-sans leading-relaxed"
+                    className="w-full p-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-600/20 dark:focus:ring-brand-400/25 focus:border-brand-600 dark:focus:border-brand-400 focus:outline-none font-sans leading-relaxed"
                   />
                 </div>
 
                 {aiInfo && (
-                  <div className="text-[10.5px] text-slate-500 dark:text-slate-400 flex items-center justify-between pt-1">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between pt-1">
                     <span>Provider: <strong className="uppercase">{aiInfo.provider}</strong></span>
                     <span>{aiInfo.isAi ? '✓ Generated via Gemini AI API' : '✓ Grounded in Verified DB Facts'}</span>
                   </div>
@@ -447,13 +448,13 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
               </div>
 
               {/* Social Media Posting Section */}
-              <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm">
+              <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <Share2 className="w-4 h-4 text-[#0F2C59] dark:text-blue-400" /> Social Media Publishing Status
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Share2 className="w-4 h-4 text-brand-600 dark:text-brand-300" /> Publishing status
                     </h3>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Post manually to Instagram / LinkedIn and record published URLs.
                     </p>
                   </div>
@@ -461,17 +462,17 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                   {/* Derived Status Badge */}
                   <div>
                     {currentDerivedStatus === 'PUBLISHED' && (
-                      <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800">
                         PUBLISHED (Both)
                       </span>
                     )}
                     {currentDerivedStatus === 'PARTIALLY_POSTED' && (
-                      <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800">
+                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">
                         PARTIALLY POSTED (1 Platform)
                       </span>
                     )}
                     {currentDerivedStatus === 'AWAITING_SOCIAL_MEDIA' && (
-                      <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
                         AWAITING POSTING
                       </span>
                     )}
@@ -479,20 +480,20 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                 </div>
 
                 {/* Platform 1: Instagram */}
-                <div className="bg-pink-50/50 dark:bg-pink-950/20 p-4 rounded-xl border border-pink-200/80 dark:border-pink-900/40 space-y-2">
+                <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="flex items-center gap-2 text-xs font-bold text-pink-950 dark:text-pink-300 cursor-pointer">
-                      <Instagram className="w-4 h-4 text-pink-600 shrink-0" />
+                    <label className="flex items-center gap-2 min-h-[40px] text-sm font-medium text-slate-900 dark:text-slate-100 cursor-pointer">
+                      <Instagram className="w-4 h-4 text-brand-600 dark:text-brand-300 shrink-0" />
                       <input
                         type="checkbox"
                         checked={isIgActive}
                         onChange={(e) => setInstagramPosted(e.target.checked)}
-                        className="rounded border-pink-300 text-pink-600 focus:ring-pink-500"
+                        className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-600 dark:focus:ring-brand-400"
                       />
                       <span>Posted to Instagram</span>
                     </label>
 
-                    <span className="text-[10px] text-pink-700 dark:text-pink-400 font-semibold">
+                    <span className="text-sm text-emerald-700 dark:text-emerald-300 font-medium">
                       {isIgActive ? '✓ Posted' : 'Not posted'}
                     </span>
                   </div>
@@ -505,25 +506,25 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                       if (e.target.value.trim().length > 0) setInstagramPosted(true);
                     }}
                     placeholder="Paste Instagram Reel URL (e.g. https://www.instagram.com/reel/...)"
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-pink-300 dark:border-pink-800 rounded-lg text-xs text-slate-900 dark:text-slate-100 focus:ring-1 focus:ring-pink-500 focus:outline-none font-mono"
+                    className="w-full px-3 py-3 min-h-[48px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-600/20 dark:focus:ring-brand-400/25 focus:border-brand-600 dark:focus:border-brand-400 focus:outline-none focus:outline-none font-mono"
                   />
                 </div>
 
                 {/* Platform 2: LinkedIn */}
-                <div className="bg-blue-50/50 dark:bg-blue-950/20 p-4 rounded-xl border border-blue-200/80 dark:border-blue-900/40 space-y-2">
+                <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="flex items-center gap-2 text-xs font-bold text-blue-950 dark:text-blue-300 cursor-pointer">
-                      <Linkedin className="w-4 h-4 text-blue-700 shrink-0" />
+                    <label className="flex items-center gap-2 min-h-[40px] text-sm font-medium text-slate-900 dark:text-slate-100 cursor-pointer">
+                      <Linkedin className="w-4 h-4 text-brand-600 dark:text-brand-300 shrink-0" />
                       <input
                         type="checkbox"
                         checked={isLinkedinActive}
                         onChange={(e) => setLinkedinPosted(e.target.checked)}
-                        className="rounded border-blue-300 text-blue-600 focus:ring-blue-500"
+                        className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-600 dark:focus:ring-brand-400"
                       />
                       <span>Posted to LinkedIn</span>
                     </label>
 
-                    <span className="text-[10px] text-blue-700 dark:text-blue-400 font-semibold">
+                    <span className="text-sm text-emerald-700 dark:text-emerald-300 font-medium">
                       {isLinkedinActive ? '✓ Posted' : 'Not posted'}
                     </span>
                   </div>
@@ -536,7 +537,7 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                       if (e.target.value.trim().length > 0) setLinkedinPosted(true);
                     }}
                     placeholder="Paste LinkedIn Post URL (e.g. https://www.linkedin.com/posts/...)"
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-blue-300 dark:border-blue-800 rounded-lg text-xs text-slate-900 dark:text-slate-100 focus:ring-1 focus:ring-blue-500 focus:outline-none font-mono"
+                    className="w-full px-3 py-3 min-h-[48px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-600/20 dark:focus:ring-brand-400/25 focus:border-brand-600 dark:focus:border-brand-400 focus:outline-none focus:outline-none font-mono"
                   />
                 </div>
 
@@ -544,7 +545,7 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
                   <button
                     onClick={onClose}
-                    className="px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+                    className="px-4 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
                   >
                     Cancel
                   </button>
@@ -552,7 +553,7 @@ export default function SocialMediaWorkspace({ event, onClose, onSaved }: Worksp
                   <button
                     onClick={handleSavePublication}
                     disabled={saving}
-                    className="px-5 py-2.5 bg-[#0F2C59] hover:bg-[#162E4D] dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-sm transition-all flex items-center gap-2"
+                    className="px-6 min-h-[48px] bg-brand-600 hover:bg-brand-700 dark:bg-brand-400 dark:hover:bg-brand-300 text-white dark:text-slate-950 font-semibold text-sm rounded-xl transition-colors duration-200 flex items-center gap-2 disabled:opacity-60"
                   >
                     <Save className="w-4 h-4" />
                     {saving ? 'Saving Publication...' : 'Save Publication'}

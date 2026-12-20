@@ -197,10 +197,10 @@ export default function ReportGeneratorPage() {
 
   if (!loading && (userRole === 'ADMIN' || !userPermissions.includes('reports:generate'))) {
     return (
-      <div className="max-w-xl mx-auto p-8 bg-white border border-slate-200 rounded-2xl shadow-sm space-y-4 text-center">
+      <div className="max-w-xl mx-auto p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm space-y-4 text-center">
         <ShieldAlert className="w-10 h-10 text-amber-500 mx-auto" />
-        <h2 className="text-lg font-black text-slate-900">Restricted Access</h2>
-        <p className="text-xs text-slate-600 leading-relaxed">
+        <h2 className="text-lg font-black text-slate-900 dark:text-slate-100">Restricted Access</h2>
+        <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
           Academic Report Generation is strictly reserved for Faculty members. Your role ({userRole}) does not have permission to generate, view, edit, or export academic reports.
         </p>
         <Link
@@ -220,20 +220,20 @@ export default function ReportGeneratorPage() {
         <div className="no-print">
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-kjit-navy mb-1 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-kjit-navy mb-1 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
           </Link>
-          <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-            <FileSpreadsheet className="w-6 h-6 text-emerald-700" />
+          <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <FileSpreadsheet className="w-6 h-6 text-emerald-700 dark:text-emerald-300" />
             Dynamic Academic Report Generator
           </h1>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-lg mx-auto space-y-4 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-12 text-center max-w-lg mx-auto space-y-4 shadow-sm">
           <FileSpreadsheet className="w-12 h-12 text-slate-300 mx-auto" />
-          <h2 className="text-lg font-bold text-slate-800">Create an event first before generating a report</h2>
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100">Create an event first before generating a report</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
             There are currently no registered department events. Select or register an event first to build and export academic reports.
           </p>
           <Link
@@ -601,37 +601,37 @@ export default function ReportGeneratorPage() {
       <div className="no-print">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-kjit-navy mb-1 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-kjit-navy mb-1 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
         </Link>
-        <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-          <FileSpreadsheet className="w-6 h-6 text-emerald-700" />
+        <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <FileSpreadsheet className="w-6 h-6 text-emerald-700 dark:text-emerald-300" />
           Dynamic Academic Report Generator
         </h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
           Select an academic report format (Format 1-8). Form fields dynamically re-render based on template configuration.
         </p>
       </div>
 
       {msg && (
-        <div className="no-print bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs p-3.5 rounded-xl font-medium flex items-center gap-2">
+        <div className="no-print bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs p-3.5 rounded-xl font-medium flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4" />
           <span>{msg}</span>
         </div>
       )}
 
       {/* Selectors Bar */}
-      <div className="no-print bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+      <div className="no-print bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
               1. Select Event for Report
             </label>
             <select
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+              className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs text-slate-900 dark:text-slate-100 font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none"
             >
               {events.map((evt) => (
                 <option key={evt.id} value={evt.id}>
@@ -642,13 +642,13 @@ export default function ReportGeneratorPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
               2. Select Academic Report Format (1 of 8 Formats)
             </label>
             <select
               value={selectedFormatId}
               onChange={(e) => setSelectedFormatId(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none text-emerald-900"
+              className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs text-slate-900 dark:text-slate-100 font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none text-emerald-900"
             >
               {REPORT_FORMATS.map((fmt) => (
                 <option key={fmt.id} value={fmt.id}>
@@ -659,7 +659,7 @@ export default function ReportGeneratorPage() {
           </div>
         </div>
 
-        <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <span>{currentFormat.description}</span>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -674,8 +674,8 @@ export default function ReportGeneratorPage() {
       </div>
 
       {/* Dynamic Form Editor */}
-      <div className="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-        <h2 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 text-emerald-900 flex items-center justify-between">
+      <div className="no-print bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 sm:p-8 space-y-6">
+        <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-100 dark:border-slate-800 pb-3 text-emerald-900 flex items-center justify-between">
           <span>Dynamic Report Form Editor — [{currentFormat.name}]</span>
           <span className="text-xs text-slate-400 font-normal">Auto-filled data editable</span>
         </h2>
@@ -687,7 +687,7 @@ export default function ReportGeneratorPage() {
             if (field.type === 'text') {
               return (
                 <div key={field.id}>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {field.label}{' '}
                     {isReq ? (
                       <span className="text-red-500 font-bold">* Required</span>
@@ -700,7 +700,7 @@ export default function ReportGeneratorPage() {
                     value={formValues[field.id] || ''}
                     onChange={(e) => handleFieldChange(field.id, e.target.value)}
                     placeholder={field.placeholder || ''}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none font-medium"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-emerald-600 focus:outline-none font-medium"
                   />
                 </div>
               );
@@ -709,7 +709,7 @@ export default function ReportGeneratorPage() {
             if (field.type === 'textarea') {
               return (
                 <div key={field.id}>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {field.label}{' '}
                     {isReq ? (
                       <span className="text-red-500 font-bold">* Required</span>
@@ -722,7 +722,7 @@ export default function ReportGeneratorPage() {
                     value={formValues[field.id] || ''}
                     onChange={(e) => handleFieldChange(field.id, e.target.value)}
                     placeholder={field.placeholder || ''}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none font-medium"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-emerald-600 focus:outline-none font-medium"
                   />
                 </div>
               );
@@ -732,8 +732,8 @@ export default function ReportGeneratorPage() {
               const rows = tableValues[field.id] || [];
               return (
                 <div key={field.id} className="space-y-3 pt-2">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">
-                    <label className="block text-xs font-bold text-slate-700">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                       {field.label}{' '}
                       {isReq ? (
                         <span className="text-red-500 font-bold">* Required</span>
@@ -747,24 +747,24 @@ export default function ReportGeneratorPage() {
                       <button
                         type="button"
                         onClick={() => openImportModal(field.id)}
-                        className="text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm transition-colors"
+                        className="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm transition-colors"
                       >
-                        <Upload className="w-3.5 h-3.5 text-emerald-600" /> Import Student List (Excel / Word)
+                        <Upload className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Import Student List (Excel / Word)
                       </button>
 
                       <button
                         type="button"
                         onClick={() => addTableRow(field.id, field.tableColumns || [])}
-                        className="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors"
+                        className="text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Manual Row
                       </button>
                     </div>
                   </div>
 
-                  <div className="border border-slate-200 rounded-xl overflow-hidden">
+                  <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-100 text-slate-600 font-bold uppercase text-[10px]">
+                      <thead className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold uppercase text-[10px]">
                         <tr>
                           {field.tableColumns?.map((col) => (
                             <th key={col.key} className="p-2.5">
@@ -774,7 +774,7 @@ export default function ReportGeneratorPage() {
                           <th className="p-2.5 w-10 text-center">Action</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {rows.length === 0 ? (
                           <tr>
                             <td
@@ -795,7 +795,7 @@ export default function ReportGeneratorPage() {
                                     onChange={(e) =>
                                       updateTableCell(field.id, rIdx, col.key, e.target.value)
                                     }
-                                    className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded text-xs"
+                                    className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded text-xs"
                                   />
                                 </td>
                               ))}
@@ -803,7 +803,7 @@ export default function ReportGeneratorPage() {
                                 <button
                                   type="button"
                                   onClick={() => removeTableRow(field.id, rIdx)}
-                                  className="text-slate-400 hover:text-red-600 p-1"
+                                  className="text-slate-400 hover:text-red-600 dark:hover:text-red-300 p-1"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -820,8 +820,8 @@ export default function ReportGeneratorPage() {
 
             if (field.type === 'photos') {
               return (
-                <div key={field.id} className="space-y-2 pt-2 border-t border-slate-100">
-                  <label className="block text-xs font-bold text-slate-700">
+                <div key={field.id} className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                     {field.label} (Auto-attached from Event Media)
                   </label>
                   {selectedPhotos.length === 0 ? (
@@ -831,11 +831,11 @@ export default function ReportGeneratorPage() {
                       {selectedPhotos.map((photo, pIdx) => (
                         <div
                           key={photo.fileId}
-                          className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-2"
+                          className="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs space-y-2"
                         >
-                          <div className="font-bold text-slate-800 truncate">{photo.fileName}</div>
+                          <div className="font-bold text-slate-800 dark:text-slate-100 truncate">{photo.fileName}</div>
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-500 uppercase">
+                            <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">
                               Photo Caption
                             </label>
                             <input
@@ -846,7 +846,7 @@ export default function ReportGeneratorPage() {
                                 updated[pIdx].caption = e.target.value;
                                 setSelectedPhotos(updated);
                               }}
-                              className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded text-xs"
+                              className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded text-xs"
                             />
                           </div>
                         </div>
@@ -861,47 +861,47 @@ export default function ReportGeneratorPage() {
           })}
 
           {/* SIGNATURE UPLOADS SECTION */}
-          <div className="space-y-4 pt-6 border-t-2 border-slate-200">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+          <div className="space-y-4 pt-6 border-t-2 border-slate-200 dark:border-slate-700">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
               <div>
-                <h3 className="text-sm font-extrabold text-slate-900">Institutional Signature Uploads</h3>
-                <p className="text-xs text-slate-500">Upload HOD and Dean signature images for inclusion in final official reports.</p>
+                <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">Institutional Signature Uploads</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Upload HOD and Dean signature images for inclusion in final official reports.</p>
               </div>
-              <span className="text-[10px] font-bold uppercase bg-[#0F2C59] text-amber-300 px-3 py-1 rounded-full">
+              <span className="text-[10px] font-bold uppercase bg-brand-600 text-amber-300 px-3 py-1 rounded-full">
                 Final Signatures
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {/* HOD Signature Upload */}
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+              <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3">
                 <div>
-                  <label className="block text-xs font-black text-slate-800">HOD Signature</label>
-                  <span className="text-[11px] text-slate-500 block">Upload HOD signature image (PNG, JPG, JPEG)</span>
+                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">HOD Signature</label>
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Upload HOD signature image (PNG, JPG, JPEG)</span>
                 </div>
                 {hodSignatureUrl ? (
                   <div className="space-y-2">
-                    <div className="h-20 bg-white border border-slate-300 rounded-xl p-2 flex items-center justify-center overflow-hidden">
+                    <div className="h-20 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl p-2 flex items-center justify-center overflow-hidden">
                       <img src={hodSignatureUrl} alt="HOD Signature Preview" className="max-h-full object-contain" />
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <label className="text-xs font-bold text-[#0F2C59] hover:underline cursor-pointer">
+                      <label className="text-xs font-bold text-brand-700 dark:text-brand-300 hover:underline cursor-pointer">
                         Replace HOD Signature
                         <input type="file" accept="image/png, image/jpeg, image/jpg" onChange={handleHodSignatureUpload} className="hidden" />
                       </label>
                       <button
                         type="button"
                         onClick={() => setHodSignatureUrl('')}
-                        className="text-xs font-bold text-red-600 hover:underline"
+                        className="text-xs font-bold text-red-600 dark:text-red-400 hover:underline"
                       >
                         Remove
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <label className="border-2 border-dashed border-slate-300 hover:border-[#0F2C59] bg-white rounded-xl p-4 text-center cursor-pointer block transition-colors">
+                  <label className="border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-brand-600 dark:hover:border-brand-400 bg-white dark:bg-slate-900 rounded-xl p-4 text-center cursor-pointer block transition-colors">
                     <Upload className="w-5 h-5 text-slate-400 mx-auto mb-1" />
-                    <span className="text-xs font-bold text-slate-700 block">Select HOD Signature File</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Select HOD Signature File</span>
                     <span className="text-[10px] text-slate-400">PNG, JPG or JPEG (Max 5MB)</span>
                     <input type="file" accept="image/png, image/jpeg, image/jpg" onChange={handleHodSignatureUpload} className="hidden" />
                   </label>
@@ -909,34 +909,34 @@ export default function ReportGeneratorPage() {
               </div>
 
               {/* Dean Signature Upload */}
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+              <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3">
                 <div>
-                  <label className="block text-xs font-black text-slate-800">Dean Signature</label>
-                  <span className="text-[11px] text-slate-500 block">Upload Dean signature image (PNG, JPG, JPEG)</span>
+                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">Dean Signature</label>
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Upload Dean signature image (PNG, JPG, JPEG)</span>
                 </div>
                 {deanSignatureUrl ? (
                   <div className="space-y-2">
-                    <div className="h-20 bg-white border border-slate-300 rounded-xl p-2 flex items-center justify-center overflow-hidden">
+                    <div className="h-20 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl p-2 flex items-center justify-center overflow-hidden">
                       <img src={deanSignatureUrl} alt="Dean Signature Preview" className="max-h-full object-contain" />
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <label className="text-xs font-bold text-[#0F2C59] hover:underline cursor-pointer">
+                      <label className="text-xs font-bold text-brand-700 dark:text-brand-300 hover:underline cursor-pointer">
                         Replace Dean Signature
                         <input type="file" accept="image/png, image/jpeg, image/jpg" onChange={handleDeanSignatureUpload} className="hidden" />
                       </label>
                       <button
                         type="button"
                         onClick={() => setDeanSignatureUrl('')}
-                        className="text-xs font-bold text-red-600 hover:underline"
+                        className="text-xs font-bold text-red-600 dark:text-red-400 hover:underline"
                       >
                         Remove
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <label className="border-2 border-dashed border-slate-300 hover:border-[#0F2C59] bg-white rounded-xl p-4 text-center cursor-pointer block transition-colors">
+                  <label className="border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-brand-600 dark:hover:border-brand-400 bg-white dark:bg-slate-900 rounded-xl p-4 text-center cursor-pointer block transition-colors">
                     <Upload className="w-5 h-5 text-slate-400 mx-auto mb-1" />
-                    <span className="text-xs font-bold text-slate-700 block">Select Dean Signature File</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Select Dean Signature File</span>
                     <span className="text-[10px] text-slate-400">PNG, JPG or JPEG (Max 5MB)</span>
                     <input type="file" accept="image/png, image/jpeg, image/jpg" onChange={handleDeanSignatureUpload} className="hidden" />
                   </label>
@@ -997,7 +997,7 @@ export default function ReportGeneratorPage() {
           className="print-area bg-white border border-slate-300 rounded-2xl p-8 sm:p-12 shadow-xl space-y-8 text-slate-900"
         >
           {/* Official Institutional Header */}
-          <div className="border-b-2 border-[#0F2C59] pb-5 space-y-3 relative">
+          <div className="border-b-2 border-brand-600 pb-5 space-y-3 relative">
             {/* Upper Right: Academic Year */}
             <div className="flex items-center justify-end text-xs text-slate-600 font-sans font-semibold">
               <span>Academic Year: <strong className="text-slate-900 font-bold">2026-2027</strong></span>
@@ -1014,7 +1014,7 @@ export default function ReportGeneratorPage() {
 
             {/* Centered Format Title */}
             <div className="text-center pt-2">
-              <h2 className="text-base sm:text-lg font-serif font-black text-[#0F2C59] uppercase tracking-wide">
+              <h2 className="text-base sm:text-lg font-serif font-black text-brand-700 uppercase tracking-wide">
                 {currentFormat.name}
               </h2>
             </div>
@@ -1027,7 +1027,7 @@ export default function ReportGeneratorPage() {
                 const rows = tableValues[field.id] || [];
                 return (
                   <div key={field.id} className="space-y-2 pt-2">
-                    <h4 className="font-extrabold text-[#0F2C59] text-xs uppercase tracking-wider border-b border-slate-300 pb-1">
+                    <h4 className="font-extrabold text-brand-700 text-xs uppercase tracking-wider border-b border-slate-300 pb-1">
                       {field.label}
                     </h4>
                     <table className="w-full text-left border-collapse border border-slate-300">
@@ -1070,7 +1070,7 @@ export default function ReportGeneratorPage() {
               if (field.type === 'photos') {
                 return (
                   <div key={field.id} className="space-y-3 pt-4 border-t border-slate-200">
-                    <h4 className="font-extrabold text-[#0F2C59] text-xs uppercase tracking-wider">
+                    <h4 className="font-extrabold text-brand-700 text-xs uppercase tracking-wider">
                       {field.label}
                     </h4>
                     {selectedPhotos.length === 0 ? (
@@ -1101,7 +1101,7 @@ export default function ReportGeneratorPage() {
 
               return (
                 <div key={field.id} className="space-y-1">
-                  <span className="font-extrabold text-[#0F2C59] uppercase text-[11px] block">
+                  <span className="font-extrabold text-brand-700 uppercase text-[11px] block">
                     {field.label}:
                   </span>
                   <div className="text-slate-800 font-medium whitespace-pre-wrap bg-slate-50/70 p-3 rounded-xl border border-slate-200">
@@ -1123,7 +1123,7 @@ export default function ReportGeneratorPage() {
                 )}
               </div>
               <div className="w-48 border-b border-slate-400"></div>
-              <div className="font-black text-[#0F2C59] uppercase tracking-wider">HOD Signature</div>
+              <div className="font-black text-brand-700 uppercase tracking-wider">HOD Signature</div>
               <div className="text-[10px] text-slate-500 font-semibold">Head of Department (HOD)</div>
             </div>
 
@@ -1136,7 +1136,7 @@ export default function ReportGeneratorPage() {
                 )}
               </div>
               <div className="w-48 border-b border-slate-400"></div>
-              <div className="font-black text-[#0F2C59] uppercase tracking-wider">Dean Signature</div>
+              <div className="font-black text-brand-700 uppercase tracking-wider">Dean Signature</div>
               <div className="text-[10px] text-slate-500 font-semibold">Dean of School</div>
             </div>
           </div>
@@ -1146,31 +1146,31 @@ export default function ReportGeneratorPage() {
       {/* CHANGE REQUEST 4 — Student List Import Modal */}
       {importModalOpen && (
         <div className="no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <Upload className="w-5 h-5 text-emerald-600" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+              <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <Upload className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 Import Participant / Student List
               </h3>
               <button
                 onClick={() => setImportModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-4 text-xs">
-              <p className="text-slate-600">
+              <p className="text-slate-600 dark:text-slate-400">
                 Upload an Excel sheet (.xlsx / .xls) or Word document (.docx) containing participant data.
                 Columns such as <strong>Roll Number / Reg No</strong>, <strong>Student Name</strong>, and <strong>Class / Department</strong> will be auto-mapped.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label className="border-2 border-dashed border-emerald-300 bg-emerald-50/50 hover:bg-emerald-50 rounded-xl p-4 text-center cursor-pointer block transition-colors">
-                  <FileSpreadsheet className="w-7 h-7 text-emerald-600 mx-auto mb-1" />
-                  <span className="font-bold text-emerald-900 block">Import Excel Sheet</span>
-                  <span className="text-[10px] text-slate-500">.xlsx or .xls format</span>
+                <label className="border-2 border-dashed border-emerald-300 dark:border-emerald-700 bg-emerald-50/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-xl p-4 text-center cursor-pointer block transition-colors">
+                  <FileSpreadsheet className="w-7 h-7 text-emerald-600 dark:text-emerald-400 mx-auto mb-1" />
+                  <span className="font-bold text-emerald-900 dark:text-emerald-300 block">Import Excel Sheet</span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400">.xlsx or .xls format</span>
                   <input
                     type="file"
                     accept=".xlsx, .xls"
@@ -1179,10 +1179,10 @@ export default function ReportGeneratorPage() {
                   />
                 </label>
 
-                <label className="border-2 border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-50 rounded-xl p-4 text-center cursor-pointer block transition-colors">
-                  <FileText className="w-7 h-7 text-blue-600 mx-auto mb-1" />
-                  <span className="font-bold text-blue-900 block">Import Word Document</span>
-                  <span className="text-[10px] text-slate-500">.docx format containing table</span>
+                <label className="border-2 border-dashed border-blue-300 dark:border-blue-700 bg-blue-50/50 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-xl p-4 text-center cursor-pointer block transition-colors">
+                  <FileText className="w-7 h-7 text-blue-600 dark:text-blue-400 mx-auto mb-1" />
+                  <span className="font-bold text-blue-900 dark:text-blue-300 block">Import Word Document</span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400">.docx format containing table</span>
                   <input
                     type="file"
                     accept=".docx"
@@ -1194,12 +1194,12 @@ export default function ReportGeneratorPage() {
 
               {/* Duplicate Roll Number Warning */}
               {hasDuplicates && (
-                <div className="bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-xl space-y-2">
-                  <div className="font-bold flex items-center gap-2 text-amber-800">
-                    <AlertTriangle className="w-4 h-4 text-amber-600" />
+                <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-300 p-4 rounded-xl space-y-2">
+                  <div className="font-bold flex items-center gap-2 text-amber-800 dark:text-amber-300">
+                    <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                     <span>Duplicate Roll Number / Participant Warning</span>
                   </div>
-                  <p className="text-[11px] text-amber-700">
+                  <p className="text-[11px] text-amber-700 dark:text-amber-300">
                     Found {duplicateCount} student roll number(s) that already exist in your participant list. Select how to handle duplicate records:
                   </p>
                   <div className="flex items-center gap-2 pt-1">
@@ -1228,22 +1228,22 @@ export default function ReportGeneratorPage() {
               {/* Preview Extracted Table */}
               {importedRows.length > 0 && (
                 <div className="space-y-2 flex-1 overflow-hidden">
-                  <div className="flex items-center justify-between font-bold text-slate-800">
+                  <div className="flex items-center justify-between font-bold text-slate-800 dark:text-slate-100">
                     <span>Extracted Participants Preview ({importedRows.length} Rows)</span>
                   </div>
 
-                  <div className="border border-slate-200 rounded-xl overflow-y-auto max-h-48">
+                  <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-y-auto max-h-48">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-100 font-bold uppercase text-[10px] text-slate-600">
+                      <thead className="bg-slate-100 dark:bg-slate-800 font-bold uppercase text-[10px] text-slate-600 dark:text-slate-400">
                         <tr>
                           {Object.keys(importedRows[0]).map((k) => (
-                            <th key={k} className="p-2 border-b border-slate-200">
+                            <th key={k} className="p-2 border-b border-slate-200 dark:border-slate-700">
                               {k}
                             </th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {importedRows.map((r, i) => (
                           <tr key={i}>
                             {Object.keys(r).map((k) => (
@@ -1261,7 +1261,7 @@ export default function ReportGeneratorPage() {
                     <div className="pt-3 flex justify-end gap-2">
                       <button
                         onClick={() => setImportModalOpen(false)}
-                        className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl"
+                        className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-xl"
                       >
                         Cancel
                       </button>

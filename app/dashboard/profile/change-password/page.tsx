@@ -64,7 +64,7 @@ export default function ChangePasswordPage() {
       <div>
         <Link
           href="/dashboard/profile"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-[#0F2C59] dark:hover:text-blue-400 transition-colors mb-2"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-brand-700 dark:hover:text-blue-400 transition-colors mb-2"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Profile
         </Link>
@@ -97,7 +97,7 @@ export default function ChangePasswordPage() {
             <div className="pt-1">
               <Link
                 href="/dashboard/profile"
-                className="inline-flex items-center gap-1 font-bold text-[#0F2C59] dark:text-blue-400 underline hover:no-underline"
+                className="inline-flex items-center gap-1 font-bold text-brand-700 dark:text-blue-400 underline hover:no-underline"
               >
                 Return to Profile
               </Link>
@@ -124,7 +124,7 @@ export default function ChangePasswordPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter new password (min. 6 characters)"
-                className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-[#0F2C59] focus:outline-none pr-10"
+                className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-600 dark:focus:ring-brand-400 focus:outline-none pr-10"
               />
               <button
                 type="button"
@@ -148,7 +148,7 @@ export default function ChangePasswordPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm your new password"
-                className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-[#0F2C59] focus:outline-none pr-10"
+                className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-600 dark:focus:ring-brand-400 focus:outline-none pr-10"
               />
               <button
                 type="button"
@@ -165,7 +165,7 @@ export default function ChangePasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#0F2C59] hover:bg-[#162E4D] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow transition-all font-sans flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow transition-all font-sans flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {loading ? (
                 <>

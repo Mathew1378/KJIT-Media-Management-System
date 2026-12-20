@@ -6,195 +6,175 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
-  ShieldCheck,
-  Calendar,
-  FileSpreadsheet,
-  UploadCloud,
-  CheckCircle2,
-  Lock,
-  Building2,
-  Users,
   ArrowRight,
-  Sparkles,
+  ClipboardList,
+  Camera,
   FileCheck,
+  Share2,
+  Lock,
   HardDrive,
-  BarChart3,
-  Search,
-  Compass,
-  Layers,
-  CheckSquare,
-  Award,
-  BookOpen,
+  ShieldCheck,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
-import KjitLogo from '@/components/KjitLogo';
+
+const STEPS = [
+  {
+    icon: ClipboardList,
+    title: 'Register',
+    text: 'Faculty add the event once: date, venue, audience, dignitaries and poster.',
+  },
+  {
+    icon: Camera,
+    title: 'Cover',
+    text: 'The media crew is assigned and uploads photos, raw footage and the final reel.',
+  },
+  {
+    icon: FileCheck,
+    title: 'Approve',
+    text: 'The reel is reviewed in order: Dean, then HOD, then Programme Coordinator.',
+  },
+  {
+    icon: Share2,
+    title: 'Publish',
+    text: 'The social team posts the approved reel, and reports are ready in 8 formats.',
+  },
+];
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.4, delay, ease: 'easeOut' as const },
+});
 
 export default function LandingPage() {
-  const roles = [
-    {
-      title: 'Administrator',
-      roleKey: 'admin',
-      route: '/login/admin',
-      desc: 'Provision staff accounts, manage system RBAC permissions, inspect audit logs, and enforce security policies.',
-      badge: 'System Control',
-      badgeColor: 'bg-purple-100 text-purple-900 border-purple-300',
-    },
-    {
-      title: 'Faculty',
-      roleKey: 'faculty',
-      route: '/login/faculty',
-      desc: 'Register academic events, upload dignitary details, track coverage deadlines, and generate 8-format official reports.',
-      badge: 'Event Registration',
-      badgeColor: 'bg-blue-100 text-blue-900 border-blue-300',
-    },
-    {
-      title: 'Media Team Head',
-      roleKey: 'media-head',
-      route: '/login/media-head',
-      desc: 'Oversee department media calendar, assign field coverage personnel, designate event Editor, and monitor Drive folders.',
-      badge: 'Media Operations',
-      badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
-    },
-    {
-      title: 'Media Team Member',
-      roleKey: 'media-member',
-      route: '/login/media-member',
-      desc: 'Access assigned coverage tasks, upload geotagged photos, raw press images, and compiled video reels.',
-      badge: 'Field Coverage',
-      badgeColor: 'bg-teal-100 text-teal-900 border-teal-300',
-    },
-    {
-      title: 'Dean',
-      roleKey: 'dean',
-      route: '/login/dean',
-      desc: 'First-stage formal review of compiled final event reels and department media publications.',
-      badge: 'Approval Stage 1',
-      badgeColor: 'bg-indigo-100 text-indigo-900 border-indigo-300',
-    },
-    {
-      title: 'Head of Department (HOD)',
-      roleKey: 'hod',
-      route: '/login/hod',
-      desc: 'Second-stage review of event media assets, documentation accuracy, and academic compliance.',
-      badge: 'Approval Stage 2',
-      badgeColor: 'bg-cyan-100 text-cyan-900 border-cyan-300',
-    },
-    {
-      title: 'Program Coordinator',
-      roleKey: 'coordinator',
-      route: '/login/coordinator',
-      desc: 'Final stage approval for publishing event reels and archiving academic documentation.',
-      badge: 'Final Publishing',
-      badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-[#D4AF37] selection:text-[#0F2C59] transition-colors">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-brand-200 selection:text-brand-800 transition-colors">
       <Navbar />
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-blue-50/60 dark:from-[#071226] dark:via-[#0c1a30] dark:to-slate-950 text-slate-900 dark:text-white pt-8 sm:pt-12 pb-16 sm:pb-20 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
-        <div className="absolute inset-0 bg-[radial-gradient(#0F2C59_1px,transparent_1px)] dark:bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:32px_32px] opacity-10 dark:opacity-15 pointer-events-none" />
+      <main className="flex-1">
+        {/* HERO */}
+        <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none bg-[radial-gradient(#2F6F66_1px,transparent_1px)] dark:bg-[radial-gradient(#74BAAD_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.12] dark:opacity-[0.14] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+          />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="flex flex-col items-center space-y-6 sm:space-y-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50/90 dark:bg-white/10 backdrop-blur-md border border-blue-200/80 dark:border-amber-400/30 text-xs font-extrabold text-[#0F2C59] dark:text-[#D4AF37] shadow-sm dark:shadow-xl"
+          <div className="relative max-w-3xl mx-auto px-5 sm:px-6 pt-14 sm:pt-20 pb-16 sm:pb-24 text-center">
+            <motion.p
+              {...fadeUp(0)}
+              className="inline-flex items-center gap-2 text-sm font-medium text-brand-700 dark:text-brand-300"
             >
-              <Sparkles className="w-4 h-4 text-blue-600 dark:text-[#D4AF37] animate-pulse" />
-              <span>Kristu Jayanti Institute of Technology • Media Management System</span>
-            </motion.div>
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+              Kristu Jayanti Institute of Technology
+            </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+            <motion.h1
+              {...fadeUp(0.08)}
+              className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] text-slate-900 dark:text-slate-50"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15]">
-                <span className="block text-gradient bg-clip-text text-transparent bg-gradient-to-r from-[#0F2C59] via-blue-800 to-indigo-900 dark:from-[#D4AF37] dark:via-amber-200 dark:to-amber-400 font-serif font-black">
-                  Kristu Jayanti Institute of Technology
-                </span>
-                <span className="block text-[#0F2C59] dark:text-white font-sans font-extrabold text-3xl sm:text-4xl lg:text-5xl mt-2">
-                  Media Management System
-                </span>
-              </h1>
-            </motion.div>
+              Media Management System
+            </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed font-normal max-w-2xl mx-auto"
+              {...fadeUp(0.16)}
+              className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl mx-auto"
             >
-              Official internal digital platform for managing departmental events, media coverage, cloud archives, and academic reporting.
+              Official internal platform for managing departmental events, media coverage, cloud archives, and academic reporting.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="pt-2 flex flex-wrap items-center justify-center gap-4"
+              {...fadeUp(0.24)}
+              className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3"
             >
               <Link
                 href="/login"
-                className="px-7 py-3.5 rounded-xl bg-[#0F2C59] hover:bg-[#162E4D] text-white dark:bg-gradient-to-r dark:from-[#D4AF37] dark:to-amber-500 dark:hover:from-amber-400 dark:hover:to-amber-600 dark:text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg dark:shadow-xl flex items-center gap-2"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-xl bg-brand-600 hover:bg-brand-700 dark:bg-brand-400 dark:hover:bg-brand-300 text-white dark:text-slate-950 font-semibold text-sm transition-colors duration-200 active:scale-[0.98]"
               >
-                <span>Sign In</span>
+                Sign in
                 <ArrowRight className="w-4 h-4" />
               </Link>
-
-              <Link
-                href="/login"
-                className="px-7 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-[#0F2C59] border border-slate-300/80 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white dark:border-white/20 font-bold text-xs uppercase tracking-wider transition-all shadow-sm backdrop-blur-md flex items-center gap-2"
+              <a
+                href="#how-it-works"
+                className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 font-semibold text-sm transition-colors duration-200"
               >
-                <span>Explore Platform</span>
-              </Link>
+                See how it works
+              </a>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="pt-4 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-600 dark:text-slate-300 font-medium border-t border-slate-200/80 dark:border-white/10 w-full max-w-xl mx-auto"
+            <motion.ul
+              {...fadeUp(0.32)}
+              className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-slate-600 dark:text-slate-400"
             >
-              <div className="flex items-center gap-2">
-                <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Role-Based RBAC</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <HardDrive className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                <span>Google Drive API v3</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <FileCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                <span>3-Stage Approvals</span>
-              </div>
-            </motion.div>
+              <li className="flex items-center gap-2">
+                <Lock className="w-4 h-4 text-brand-600 dark:text-brand-300" />
+                Role-based access
+              </li>
+              <li className="flex items-center gap-2">
+                <HardDrive className="w-4 h-4 text-brand-600 dark:text-brand-300" />
+                Google Drive storage
+              </li>
+              <li className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-brand-600 dark:text-brand-300" />
+                3-stage approvals
+              </li>
+            </motion.ul>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* HOW IT WORKS */}
+        <section id="how-it-works" className="max-w-5xl mx-auto px-5 sm:px-6 py-14 sm:py-20 scroll-mt-20">
+          <div className="max-w-xl">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-50">
+              One event, one record, from start to report
+            </h2>
+            <p className="mt-3 text-slate-600 dark:text-slate-400 leading-relaxed">
+              No more scattered messages and spreadsheets. Each event moves through the same four steps.
+            </p>
+          </div>
+
+          <ol className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {STEPS.map((step, i) => {
+              const Icon = step.icon;
+              return (
+                <li
+                  key={step.title}
+                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-400/10 text-brand-700 dark:text-brand-300">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span className="text-sm font-medium text-slate-400 dark:text-slate-500 tabular-nums">
+                      Step {i + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">{step.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{step.text}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      </main>
 
       {/* FOOTER */}
-      <footer className="bg-[#0A192F] dark:bg-slate-950 text-white py-12 border-t border-blue-900/60 dark:border-slate-800 text-xs">
-        <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <footer className="bg-slate-900 dark:bg-slate-950 text-white py-10 border-t border-slate-800 text-sm">
+        <div className="max-w-[1536px] mx-auto px-5 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="space-y-1">
-            <div className="font-serif font-black text-sm text-white tracking-wide">
-              KRISTU JAYANTI UNIVERSITY (DEEMED TO BE UNIVERSITY)
+            <div className="font-serif font-semibold text-base text-white">
+              Kristu Jayanti University (Deemed to be University)
             </div>
-            <div className="text-slate-400 text-[11px]">
-              Kristu Jayanti Institute of Technology
-            </div>
-            <div className="text-amber-300/80 text-[10px] font-semibold">
+            <div className="text-slate-400">Kristu Jayanti Institute of Technology</div>
+            <div className="text-brand-300 text-xs">
               K. Narayanapura, Kothanur P.O., Bengaluru - 560077, Karnataka, India
             </div>
           </div>
 
-          <div className="text-slate-400 text-[11px] space-y-1 md:text-right">
+          <div className="text-slate-400 text-xs space-y-1 md:text-right">
             <div>&copy; {new Date().getFullYear()} Kristu Jayanti University. All rights reserved.</div>
-            <div className="text-[10px] text-slate-500">Developed By: Mathews T. Kovoor - 25MCAA31 and Nidhin Kumar N - 25MCAA36 (2025 - 2027)</div>
+            <div className="text-slate-500">
+              Developed By: Mathews T. Kovoor - 25MCAA31 and Nidhin Kumar N - 25MCAA36 (2025 - 2027)
+            </div>
           </div>
         </div>
       </footer>

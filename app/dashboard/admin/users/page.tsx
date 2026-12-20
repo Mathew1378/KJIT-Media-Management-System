@@ -237,7 +237,7 @@ export default function AdminUsersPage() {
       <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
           <div className="flex items-center gap-2.5">
-            <Server className="w-5 h-5 text-[#0F2C59] dark:text-blue-400" />
+            <Server className="w-5 h-5 text-brand-700 dark:text-blue-400" />
             <div>
               <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 SMTP Real Email Service Diagnostics
@@ -266,7 +266,7 @@ export default function AdminUsersPage() {
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
                   : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300'
               }`}>
-                {smtpStatus.connected ? <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" /> : <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />}
+                {smtpStatus.connected ? <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" /> : <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />}
                 <div className="space-y-1">
                   <div><span className="font-bold">SMTP Host:</span> {smtpStatus.host}:{smtpStatus.port} ({smtpStatus.user})</div>
                   <div><span className="font-bold">Sender:</span> {smtpStatus.fromEmail}</div>
@@ -277,7 +277,7 @@ export default function AdminUsersPage() {
             ) : (
               <div className="p-3.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 text-xs space-y-1.5 font-medium">
                 <div className="flex items-center gap-2 font-bold text-amber-900 dark:text-amber-200">
-                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                   SMTP Server Credentials Missing in .env.local
                 </div>
                 <p className="text-[11.5px] leading-relaxed">
@@ -299,7 +299,7 @@ export default function AdminUsersPage() {
               <button
                 type="submit"
                 disabled={sendingTestEmail || !testEmailInput}
-                className="px-3 py-1.5 bg-[#0F2C59] dark:bg-blue-600 hover:bg-[#162E4D] dark:hover:bg-blue-700 text-white font-bold text-xs rounded-lg shadow-sm transition-colors flex items-center gap-1.5 shrink-0"
+                className="px-3 py-1.5 bg-brand-600 dark:bg-blue-600 hover:bg-brand-700 dark:hover:bg-blue-700 text-white font-bold text-xs rounded-lg shadow-sm transition-colors flex items-center gap-1.5 shrink-0"
               >
                 <Send className="w-3.5 h-3.5" />
                 {sendingTestEmail ? 'Sending Test...' : 'Send Test Email'}
@@ -352,7 +352,7 @@ export default function AdminUsersPage() {
                 onClick={copyLoginDetails}
                 className="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs rounded-xl border border-slate-300 dark:border-slate-700 transition-colors flex items-center justify-center gap-1.5"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied!' : 'Copy Login Details'}
               </button>
 
@@ -538,8 +538,8 @@ export default function AdminUsersPage() {
                           onClick={() => toggleUserStatus(u.id, u.isActive)}
                           className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border transition-colors ${
                             u.isActive
-                              ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800 hover:bg-rose-100'
-                              : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100'
+                              ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900/40'
+                              : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40'
                           }`}
                         >
                           {u.isActive ? 'Deactivate' : 'Activate'}

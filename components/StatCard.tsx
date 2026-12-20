@@ -19,73 +19,34 @@ export default function StatCard({
   icon: Icon,
   colorVariant = 'navy',
 }: StatCardProps) {
+  // Variant names are kept for compatibility; each maps to a calm tint.
   const variantStyles = {
-    navy: {
-      bg: 'bg-white hover:border-[#0F2C59]',
-      border: 'border-slate-200',
-      iconBg: 'bg-blue-50 text-[#0F2C59]',
-      valColor: 'text-[#0F2C59]',
-      accentLine: 'bg-[#0F2C59]',
-    },
-    gold: {
-      bg: 'bg-white hover:border-amber-500',
-      border: 'border-slate-200',
-      iconBg: 'bg-amber-50 text-amber-800',
-      valColor: 'text-slate-900',
-      accentLine: 'bg-[#D4AF37]',
-    },
-    emerald: {
-      bg: 'bg-white hover:border-emerald-500',
-      border: 'border-slate-200',
-      iconBg: 'bg-emerald-50 text-emerald-800',
-      valColor: 'text-slate-900',
-      accentLine: 'bg-emerald-600',
-    },
-    purple: {
-      bg: 'bg-white hover:border-purple-500',
-      border: 'border-slate-200',
-      iconBg: 'bg-purple-50 text-purple-800',
-      valColor: 'text-slate-900',
-      accentLine: 'bg-purple-600',
-    },
-    amber: {
-      bg: 'bg-white hover:border-amber-500',
-      border: 'border-slate-200',
-      iconBg: 'bg-amber-50 text-amber-800',
-      valColor: 'text-slate-900',
-      accentLine: 'bg-amber-500',
-    },
+    navy: 'bg-brand-50 dark:bg-brand-400/10 text-brand-700 dark:text-brand-300',
+    gold: 'bg-clay-50 dark:bg-clay-950/30 text-clay-700 dark:text-clay-300',
+    emerald: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300',
+    purple: 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300',
+    amber: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300',
   };
-
-  const style = variantStyles[colorVariant] || variantStyles.navy;
+  const iconStyle = variantStyles[colorVariant] || variantStyles.navy;
 
   return (
-    <div
-      className={`relative overflow-hidden rounded-xl p-5 border shadow-sm transition-all duration-200 ${style.bg} ${style.border}`}
-    >
-      <div className={`absolute top-0 left-0 right-0 h-1 ${style.accentLine}`} />
-
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <div>
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+    <div className="rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors duration-200">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <span className="text-sm font-medium text-slate-500 dark:text-slate-400 block">
             {title}
           </span>
-          <div className={`text-3xl sm:text-4xl font-black tracking-tight ${style.valColor}`}>
+          <div className="mt-1 text-3xl font-semibold tabular-nums text-slate-900 dark:text-slate-50">
             {value}
           </div>
         </div>
 
-        <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border border-slate-100 ${style.iconBg}`}>
+        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconStyle}`}>
           <Icon className="w-5 h-5" />
         </div>
       </div>
 
-      <div className="pt-2 border-t border-slate-100 text-[11px] font-medium text-slate-500 flex items-center justify-between">
-        <span>{subtitle}</span>
-        <span className="text-[9.5px] text-slate-400">
-          System Metric
-        </span>
-      </div>
+      <p className="mt-3 text-xs sm:text-sm leading-snug text-slate-500 dark:text-slate-400">{subtitle}</p>
     </div>
   );
 }

@@ -76,14 +76,14 @@ export default function Navbar({ user }: NavbarProps) {
   };
 
   const roleColors: Record<string, { bg: string; text: string; border: string }> = {
-    ADMIN: { bg: 'bg-purple-50 dark:bg-purple-950/40', text: 'text-purple-900 dark:text-purple-300', border: 'border-purple-200 dark:border-purple-800' },
-    FACULTY: { bg: 'bg-blue-50 dark:bg-blue-950/40', text: 'text-[#0F2C59] dark:text-blue-300', border: 'border-blue-200 dark:border-blue-800' },
-    MEDIA_HEAD: { bg: 'bg-amber-50 dark:bg-amber-950/40', text: 'text-amber-900 dark:text-amber-300', border: 'border-amber-200 dark:border-amber-800' },
-    MEDIA_MEMBER: { bg: 'bg-teal-50 dark:bg-teal-950/40', text: 'text-teal-900 dark:text-teal-300', border: 'border-teal-200 dark:border-teal-800' },
-    DEAN: { bg: 'bg-indigo-50 dark:bg-indigo-950/40', text: 'text-indigo-900 dark:text-indigo-300', border: 'border-indigo-200 dark:border-indigo-800' },
-    HOD: { bg: 'bg-cyan-50 dark:bg-cyan-950/40', text: 'text-cyan-900 dark:text-cyan-300', border: 'border-cyan-200 dark:border-cyan-800' },
-    COORDINATOR: { bg: 'bg-emerald-50 dark:bg-emerald-950/40', text: 'text-emerald-900 dark:text-emerald-300', border: 'border-emerald-200 dark:border-emerald-800' },
-    SOCIAL_MEDIA_HANDLER: { bg: 'bg-pink-50 dark:bg-pink-950/40', text: 'text-pink-900 dark:text-pink-300', border: 'border-pink-200 dark:border-pink-800' },
+    ADMIN: { bg: 'bg-brand-50 dark:bg-brand-400/10', text: 'text-brand-800 dark:text-brand-300', border: 'border-brand-200 dark:border-brand-800' },
+    FACULTY: { bg: 'bg-brand-50 dark:bg-brand-400/10', text: 'text-brand-800 dark:text-brand-300', border: 'border-brand-200 dark:border-brand-800' },
+    MEDIA_HEAD: { bg: 'bg-brand-50 dark:bg-brand-400/10', text: 'text-brand-800 dark:text-brand-300', border: 'border-brand-200 dark:border-brand-800' },
+    MEDIA_MEMBER: { bg: 'bg-brand-50 dark:bg-brand-400/10', text: 'text-brand-800 dark:text-brand-300', border: 'border-brand-200 dark:border-brand-800' },
+    DEAN: { bg: 'bg-brand-50 dark:bg-brand-400/10', text: 'text-brand-800 dark:text-brand-300', border: 'border-brand-200 dark:border-brand-800' },
+    HOD: { bg: 'bg-brand-50 dark:bg-brand-400/10', text: 'text-brand-800 dark:text-brand-300', border: 'border-brand-200 dark:border-brand-800' },
+    COORDINATOR: { bg: 'bg-brand-50 dark:bg-brand-400/10', text: 'text-brand-800 dark:text-brand-300', border: 'border-brand-200 dark:border-brand-800' },
+    SOCIAL_MEDIA_HANDLER: { bg: 'bg-brand-50 dark:bg-brand-400/10', text: 'text-brand-800 dark:text-brand-300', border: 'border-brand-200 dark:border-brand-800' },
   };
 
   const roleBadge = user ? roleColors[user.role] || { bg: 'bg-slate-100 dark:bg-slate-800', text: 'text-slate-700 dark:text-slate-300', border: 'border-slate-300 dark:border-slate-700' } : null;
@@ -93,9 +93,9 @@ export default function Navbar({ user }: NavbarProps) {
     : 'KJ';
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800 shadow-sm text-slate-900 dark:text-slate-100 transition-colors">
+    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 transition-colors">
       {/* Main Navigation Bar */}
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between min-h-[5rem] sm:min-h-[5.5rem] gap-4">
+      <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between min-h-[4rem] sm:min-h-[4.75rem] gap-3">
         {/* Left Side: Brand Logo */}
         <Link href={user ? '/dashboard' : '/'} className="flex items-center group shrink-0 py-1">
           <KjitLogo variant="auto" size="header" layout="full" showSubtitle={true} />
@@ -111,7 +111,7 @@ export default function Navbar({ user }: NavbarProps) {
               {/* Role Badge */}
               {roleBadge && (
                 <span
-                  className={`hidden md:inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border ${roleBadge.bg} ${roleBadge.text} ${roleBadge.border}`}
+                  className={`hidden md:inline-block text-xs font-medium px-2.5 py-1 rounded-full border ${roleBadge.bg} ${roleBadge.text} ${roleBadge.border}`}
                 >
                   {user.role.replace('_', ' ')}
                 </span>
@@ -121,12 +121,12 @@ export default function Navbar({ user }: NavbarProps) {
               <div className="relative">
                 <button
                   onClick={() => setShowNotifDropdown(!showNotifDropdown)}
-                  className="relative p-2 text-slate-500 dark:text-slate-400 hover:text-[#0F2C59] dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all"
+                  className="relative p-2.5 text-slate-500 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors duration-200"
                   title="System Notifications"
                 >
-                  <Bell className="w-4 h-4" />
+                  <Bell className="w-5 h-5" />
                   {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 px-1 py-0.2 min-w-4 h-4 bg-pink-600 text-white font-bold text-[9px] rounded-full flex items-center justify-center">
+                    <span className="absolute top-1 right-1 px-1 min-w-4 h-4 bg-clay-500 text-white font-semibold text-[10px] rounded-full flex items-center justify-center">
                       {unreadCount}
                     </span>
                   )}
@@ -134,13 +134,13 @@ export default function Navbar({ user }: NavbarProps) {
 
                 {/* NOTIFICATIONS DROPDOWN MENU */}
                 {showNotifDropdown && (
-                  <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl z-50 overflow-hidden text-xs">
+                  <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-lg z-50 overflow-hidden text-xs">
                     <div className="p-3.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
                       <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <Bell className="w-3.5 h-3.5 text-[#0F2C59] dark:text-blue-400" />
+                        <Bell className="w-3.5 h-3.5 text-brand-700 dark:text-brand-300" />
                         <span>System Notifications</span>
                         {unreadCount > 0 && (
-                          <span className="bg-pink-100 text-pink-800 font-bold px-1.5 py-0.5 rounded text-[10px]">
+                          <span className="bg-clay-100 dark:bg-clay-900/40 text-clay-800 dark:text-clay-300 font-medium px-2 py-0.5 rounded-full text-xs">
                             {unreadCount} new
                           </span>
                         )}
@@ -149,7 +149,7 @@ export default function Navbar({ user }: NavbarProps) {
                       {unreadCount > 0 && (
                         <button
                           onClick={() => handleMarkAsRead()}
-                          className="text-[11px] font-bold text-[#0F2C59] dark:text-blue-400 hover:underline"
+                          className="text-xs font-semibold text-brand-700 dark:text-brand-300 hover:underline"
                         >
                           Mark all read
                         </button>
@@ -175,19 +175,19 @@ export default function Navbar({ user }: NavbarProps) {
                               setShowNotifDropdown(false);
                             }}
                             className={`p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer space-y-1 ${
-                              !n.isRead ? 'bg-pink-50/40 dark:bg-pink-950/20' : ''
+                              !n.isRead ? 'bg-clay-50 dark:bg-clay-950/30' : ''
                             }`}
                           >
                             <div className="flex items-center justify-between font-bold text-slate-900 dark:text-white text-xs">
                               <span className="line-clamp-1">{n.title}</span>
                               {!n.isRead && (
-                                <span className="w-2 h-2 rounded-full bg-pink-500 shrink-0" />
+                                <span className="w-2 h-2 rounded-full bg-clay-500 shrink-0" />
                               )}
                             </div>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-snug">
                               {n.message}
                             </p>
-                            <div className="text-[9.5px] text-slate-400 pt-0.5">
+                            <div className="text-xs text-slate-400 pt-0.5">
                               {new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • {new Date(n.createdAt).toLocaleDateString()}
                             </div>
                           </div>
@@ -198,7 +198,7 @@ export default function Navbar({ user }: NavbarProps) {
                     <div className="p-2.5 bg-slate-50 dark:bg-slate-800/60 text-center border-t border-slate-200 dark:border-slate-800">
                       <button
                         onClick={() => setShowNotifDropdown(false)}
-                        className="text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400"
+                        className="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white dark:text-slate-400"
                       >
                         Close
                       </button>
@@ -215,22 +215,22 @@ export default function Navbar({ user }: NavbarProps) {
                 className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group"
                 title="View Profile & Security Settings"
               >
-                <div className="w-8 h-8 rounded-full bg-[#0F2C59] dark:bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
+                <div className="w-9 h-9 rounded-full bg-brand-600 dark:bg-brand-500 text-white flex items-center justify-center font-semibold text-sm shrink-0">
                   {initials}
                 </div>
                 <div className="hidden lg:flex flex-col text-left">
-                  <span className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400">{user.name}</span>
-                  <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium">{user.department}</span>
+                  <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-tight group-hover:text-brand-700 dark:group-hover:text-brand-300">{user.name}</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">{user.department}</span>
                 </div>
               </Link>
 
               {/* Sign Out Button */}
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 bg-slate-50 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/30 px-3 py-1.5 rounded-lg transition-all border border-slate-200 dark:border-slate-700"
+                className="flex items-center justify-center gap-1.5 min-h-[40px] text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-red-700 dark:hover:text-red-300 bg-transparent hover:bg-red-50 dark:hover:bg-red-950/30 px-3 rounded-xl transition-colors duration-200 border border-slate-200 dark:border-slate-700"
                 title="Sign Out"
               >
-                <LogOut className="w-3.5 h-3.5" />
+                <LogOut className="w-4 h-4" />
                 <span className="hidden sm:inline">Sign Out</span>
               </button>
             </>
@@ -238,14 +238,14 @@ export default function Navbar({ user }: NavbarProps) {
             <div className="flex items-center gap-3">
               <Link
                 href="/"
-                className="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0F2C59] dark:hover:text-blue-400 transition-colors px-3 py-1.5"
+                className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition-colors px-3 py-1.5"
               >
-                <Compass className="w-3.5 h-3.5 text-[#0F2C59] dark:text-blue-400" />
+                <Compass className="w-4 h-4 text-brand-700 dark:text-brand-300" />
                 Explore Platform
               </Link>
               <Link
                 href="/login"
-                className="text-xs font-bold bg-[#0F2C59] hover:bg-[#162E4D] dark:bg-blue-600 dark:hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-all shadow-sm tracking-wide"
+                className="text-sm font-semibold bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400 text-white px-4 py-2.5 rounded-xl transition-colors duration-200"
               >
                 Sign In
               </Link>

@@ -205,55 +205,55 @@ export default function TeamAssignmentsPage() {
       <div>
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-kjit-navy mb-1 transition-colors"
+          className="inline-flex items-center gap-1.5 min-h-[40px] text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
+          <ArrowLeft className="w-4 h-4" /> Back to overview
         </Link>
-        <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-          <Users className="w-6 h-6 text-amber-600" />
-          Media Team Coverage Assignment Hub
+        <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-50 font-serif">
+          Team assignments
         </h1>
-        <p className="text-xs text-slate-500 mt-1">
-          Assign photographers, videographers, and designate the event Editor responsible for compiling the final reel.
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1.5">
+          Choose who covers each event, and name one Editor to compile the final reel.
         </p>
       </div>
 
       {msg && (
-        <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs p-3.5 rounded-xl font-medium flex items-center gap-2">
+        <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm p-3.5 rounded-xl flex items-center gap-2" role="status">
           <CheckCircle2 className="w-4 h-4" />
           <span>{msg}</span>
         </div>
       )}
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 text-xs p-3.5 rounded-xl font-medium flex items-center gap-2">
+        <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm p-3.5 rounded-xl flex items-center gap-2" role="alert">
           <AlertCircle className="w-4 h-4" />
           <span>{error}</span>
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-6">
         {/* Select Target Event */}
         {events.length === 0 ? (
-          <div className="p-12 text-center space-y-3">
-            <Users className="w-10 h-10 text-slate-300 mx-auto" />
-            <p className="text-xs font-semibold text-slate-600">Your department hasn't registered any events yet.</p>
+          <div className="p-10 text-center space-y-3 bg-[radial-gradient(#93A39D_1px,transparent_1px)] [background-size:20px_20px]">
+            <div className="w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-400/10 text-brand-700 dark:text-brand-300 flex items-center justify-center mx-auto"><Users className="w-7 h-7" /></div>
+            <p className="text-base font-medium text-slate-800 dark:text-slate-200">No events to assign yet</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Your department hasn't registered any events.</p>
             <Link
               href="/dashboard/events/new"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-kjit-navy text-white text-xs font-bold rounded-xl shadow hover:bg-kjit-blue transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 bg-brand-600 hover:bg-brand-700 dark:bg-brand-400 dark:hover:bg-brand-300 text-white dark:text-slate-950 font-semibold text-sm rounded-xl transition-colors duration-200"
             >
-              Register First Event
+              Register your first event
             </Link>
           </div>
         ) : (
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Select Department Event to Assign Media Team
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              Event
             </label>
             <select
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none"
+              className="w-full px-3.5 py-3 min-h-[48px] bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-600/20 dark:focus:ring-brand-400/25 focus:border-brand-600 dark:focus:border-brand-400 focus:outline-none"
             >
               {events.map((evt) => (
                 <option key={evt.id} value={evt.id}>
@@ -266,53 +266,53 @@ export default function TeamAssignmentsPage() {
 
         {selectedEvent && (
           <form onSubmit={handleSaveAssignments} className="space-y-6 pt-2">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 gap-3">
               <div>
-                <h2 className="text-sm font-extrabold text-slate-900">
-                  Assigned Personnel for {selectedEvent.name}
+                <h2 className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  Crew for {selectedEvent.name}
                 </h2>
-                <p className="text-xs text-slate-500">
-                  Designate at least one EDITOR to compile and upload the final reel for Dean approval.
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  Name at least one Editor to compile and upload the final reel for approval.
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setShowNewUserModal(true)}
-                  className="text-xs font-bold bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-300 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors"
+                  className="min-h-[44px] px-4 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm rounded-xl transition-colors duration-200 flex items-center gap-1.5"
                 >
-                  <Plus className="w-3.5 h-3.5 text-purple-700" /> Register New Person
+                  <Plus className="w-4 h-4" /> New person
                 </button>
 
                 <button
                   type="button"
                   onClick={addAssignmentRow}
-                  className="text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
+                  className="min-h-[44px] px-4 bg-brand-50 dark:bg-brand-400/10 hover:bg-brand-100 dark:hover:bg-brand-400/20 text-brand-800 dark:text-brand-300 border border-brand-200 dark:border-brand-800 font-medium text-sm rounded-xl flex items-center gap-1.5 transition-colors duration-200"
                 >
-                  <UserPlus className="w-3.5 h-3.5" /> Add Member Row
+                  <UserPlus className="w-4 h-4" /> Add crew member
                 </button>
               </div>
             </div>
 
             {assignmentsList.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400 border-2 border-dashed border-slate-200 rounded-xl space-y-3">
-                <p>No personnel assigned yet.</p>
-                <div className="flex justify-center gap-3">
+              <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl space-y-3">
+                <p>No one is assigned yet.</p>
+                <div className="flex flex-col sm:flex-row justify-center gap-3">
                   <button
                     type="button"
                     onClick={addAssignmentRow}
-                    className="px-3 py-1.5 bg-amber-600 text-white font-bold text-xs rounded-lg shadow inline-flex items-center gap-1"
+                    className="min-h-[44px] px-4 bg-brand-600 hover:bg-brand-700 dark:bg-brand-400 dark:hover:bg-brand-300 text-white dark:text-slate-950 font-semibold text-sm rounded-xl transition-colors duration-200 inline-flex items-center justify-center gap-1.5"
                   >
-                    <UserPlus className="w-3.5 h-3.5" /> Select Existing Member
+                    <UserPlus className="w-4 h-4" /> Choose existing member
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setShowNewUserModal(true)}
-                    className="px-3 py-1.5 bg-purple-700 text-white font-bold text-xs rounded-lg shadow inline-flex items-center gap-1"
+                    className="min-h-[44px] px-4 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm rounded-xl transition-colors duration-200 inline-flex items-center justify-center gap-1.5"
                   >
-                    <Plus className="w-3.5 h-3.5" /> Register New Person
+                    <Plus className="w-4 h-4" /> Register new person
                   </button>
                 </div>
               </div>
@@ -321,16 +321,16 @@ export default function TeamAssignmentsPage() {
                 {assignmentsList.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col sm:flex-row items-center gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-xl"
+                    className="flex flex-col sm:flex-row items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl"
                   >
                     <div className="flex-1 w-full">
-                      <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
-                        Select Media Team Staff
+                      <label className="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+                        Team member
                       </label>
                       <select
                         value={item.userId}
                         onChange={(e) => updateAssignment(idx, 'userId', e.target.value)}
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900"
+                        className="w-full px-3.5 py-3 min-h-[48px] bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-600/20 dark:focus:ring-brand-400/25 focus:border-brand-600 dark:focus:border-brand-400 focus:outline-none"
                       >
                         {mediaMembers.length === 0 ? (
                           <option value="">No media staff found</option>
@@ -345,13 +345,13 @@ export default function TeamAssignmentsPage() {
                     </div>
 
                     <div className="w-full sm:w-48">
-                      <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
-                        Role in Event
+                      <label className="block text-sm font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+                        Role in event
                       </label>
                       <select
                         value={item.roleInEvent}
                         onChange={(e) => updateAssignment(idx, 'roleInEvent', e.target.value)}
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-amber-900"
+                        className="w-full px-3.5 py-3 min-h-[48px] bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-600/20 dark:focus:ring-brand-400/25 focus:border-brand-600 dark:focus:border-brand-400 focus:outline-none"
                       >
                         <option value="PHOTOGRAPHER">PHOTOGRAPHER</option>
                         <option value="VIDEOGRAPHER">VIDEOGRAPHER</option>
@@ -362,8 +362,8 @@ export default function TeamAssignmentsPage() {
                     <button
                       type="button"
                       onClick={() => removeAssignmentRow(idx)}
-                      className="p-2 text-slate-400 hover:text-red-600 sm:self-end"
-                      title="Remove Assignment"
+                      className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors sm:self-end self-end"
+                      title="Remove assignment" aria-label="Remove assignment"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -372,14 +372,14 @@ export default function TeamAssignmentsPage() {
               </div>
             )}
 
-            <div className="pt-4 border-t border-slate-100 flex justify-end">
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-lg transition-colors flex items-center gap-2"
+                className="w-full sm:w-auto justify-center px-6 min-h-[48px] bg-brand-600 hover:bg-brand-700 dark:bg-brand-400 dark:hover:bg-brand-300 text-white dark:text-slate-950 font-semibold text-sm rounded-xl transition-colors duration-200 flex items-center gap-2 disabled:opacity-60"
               >
                 <Users className="w-4 h-4" />
-                {saving ? 'Saving Assignments...' : 'Save Media Team Assignments'}
+                {saving ? 'Saving…' : 'Save assignments'}
               </button>
             </div>
           </form>
@@ -388,62 +388,63 @@ export default function TeamAssignmentsPage() {
 
       {/* Modal: Register New Person */}
       {showNewUserModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <UserPlus className="w-5 h-5 text-purple-700" />
-                Register New Person
+        <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-label="Register new person">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-700 p-5 sm:p-6 space-y-5 max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <UserPlus className="w-5 h-5 text-brand-600 dark:text-brand-300" />
+                Register new person
               </h3>
               <button
                 onClick={() => setShowNewUserModal(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                aria-label="Close"
+                className="w-11 h-11 -mr-2 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
             {modalError && (
-              <div className="bg-red-50 border border-red-200 text-red-700 text-xs p-3 rounded-xl font-medium">
+              <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm p-3 rounded-xl" role="alert">
                 {modalError}
               </div>
             )}
 
             <form onSubmit={handleRegisterNewMember} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Full Name <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  Full name <span className="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={newMemberName}
                   onChange={(e) => setNewMemberName(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900"
+                  className="w-full px-3.5 py-3 min-h-[48px] bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-600/20 dark:focus:ring-brand-400/25 focus:border-brand-600 dark:focus:border-brand-400 focus:outline-none"
                   placeholder="e.g. Alex Morgan"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Institutional Email <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  Institutional email <span className="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
                 </label>
                 <input
                   type="email"
                   required
                   value={newMemberEmail}
                   onChange={(e) => setNewMemberEmail(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900"
+                  className="w-full px-3.5 py-3 min-h-[48px] bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-600/20 dark:focus:ring-brand-400/25 focus:border-brand-600 dark:focus:border-brand-400 focus:outline-none"
                   placeholder="alex@kristujayanti.edu.in"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Role in Event</label>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Role in event</label>
                 <select
                   value={newMemberEventRole}
                   onChange={(e) => setNewMemberEventRole(e.target.value as any)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 font-bold"
+                  className="w-full px-3.5 py-3 min-h-[48px] bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-600/20 dark:focus:ring-brand-400/25 focus:border-brand-600 dark:focus:border-brand-400 focus:outline-none"
                 >
                   <option value="PHOTOGRAPHER">PHOTOGRAPHER</option>
                   <option value="VIDEOGRAPHER">VIDEOGRAPHER</option>
@@ -451,20 +452,20 @@ export default function TeamAssignmentsPage() {
                 </select>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setShowNewUserModal(false)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl"
+                  className="px-5 min-h-[48px] border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm rounded-xl transition-colors duration-200"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingUser}
-                  className="px-5 py-2 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold rounded-xl shadow"
+                  className="px-5 min-h-[48px] bg-brand-600 hover:bg-brand-700 dark:bg-brand-400 dark:hover:bg-brand-300 text-white dark:text-slate-950 font-semibold text-sm rounded-xl transition-colors duration-200 disabled:opacity-60"
                 >
-                  {creatingUser ? 'Registering...' : 'Register & Add to Event'}
+                  {creatingUser ? 'Registering…' : 'Register & add to event'}
                 </button>
               </div>
             </form>

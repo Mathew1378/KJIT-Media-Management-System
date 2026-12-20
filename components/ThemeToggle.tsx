@@ -58,7 +58,7 @@ export default function ThemeToggle({ variant = 'dropdown', className = '' }: Th
               onClick={() => setTheme(opt.id)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 isActive
-                  ? 'bg-white dark:bg-[#0F2C59] text-blue-600 dark:text-amber-400 shadow-sm border border-slate-200/60 dark:border-blue-500/40'
+                  ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-sm border border-slate-200/60 dark:border-slate-600'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -84,19 +84,19 @@ export default function ThemeToggle({ variant = 'dropdown', className = '' }: Th
     <div className={`relative ${className}`} ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1.5 p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-700/80"
+        className="flex items-center justify-center gap-1.5 min-h-[40px] min-w-[40px] px-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 border border-slate-200 dark:border-slate-700/80"
         title="Change Theme Mode"
       >
         {resolvedTheme === 'dark' ? (
-          <Moon className="w-4 h-4 text-amber-400" />
+          <Moon className="w-4 h-4 text-brand-300" />
         ) : (
-          <Sun className="w-4 h-4 text-amber-500" />
+          <Sun className="w-4 h-4 text-clay-500" />
         )}
         <span className="text-xs font-semibold capitalize hidden sm:inline">{theme}</span>
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 py-1 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 py-1 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
           {(['light', 'dark', 'system'] as Theme[]).map((t) => {
             const Icon = themeIcons[t];
             const isSelected = theme === t;
@@ -107,9 +107,9 @@ export default function ThemeToggle({ variant = 'dropdown', className = '' }: Th
                   setTheme(t);
                   setIsOpen(false);
                 }}
-                className={`w-full flex items-center justify-between px-3 py-2 text-xs font-medium transition-colors ${
+                className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium transition-colors ${
                   isSelected
-                    ? 'text-blue-600 dark:text-amber-400 bg-blue-50/60 dark:bg-blue-950/40 font-bold'
+                    ? 'text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-400/10 font-semibold'
                     : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
